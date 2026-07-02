@@ -1,0 +1,16 @@
+configuration {
+    kb-mode-complete: "";
+    kb-remove-to-eol: "Control+Delete";
+    kb-remove-char-back: "BackSpace,Shift+BackSpace";
+    kb-accept-entry: "Return";
+    kb-cancel: "Escape";
+    kb-row-up: "Up,Control+k";
+    kb-row-down: "Down,Control+j";
+    ml-row-right: "ScrollRight,Shift+ScrollDown";
+    ml-row-left: "ScrollLeft,Shift+ScrollUp";
+    kb-move-char-back: "Left,Control+h";
+    kb-move-char-forward: "Right,Control+l";
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+    hover-select: true;
+  }

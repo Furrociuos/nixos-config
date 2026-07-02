@@ -1,0 +1,75 @@
+[config]
+
+[templates]
+
+[templates.shell]
+input_path = "~/.config/matugen/templates/shell.qml"
+output_path = "~/.config/quickshell/Matugen.qml"
+
+[templates.vsfetch]
+input_path = "~/.config/matugen/templates/vsfetch.json"
+output_path = "~/.config/vsfetch/colors.json"
+
+[templates.yazi]
+input_path = '~/.config/matugen/templates/yazi.toml'
+output_path = '~/.config/yazi/theme.toml'
+
+[templates.spotify]
+input_path = '~/.config/matugen/templates/spicetify.ini'
+output_path = '~/.config/spicetify/Themes/Sleek/color.ini'
+
+[templates.hyprland]
+input_path = '~/.config/matugen/templates/hyprland.lua'
+output_path = '~/.config/hypr/config/colors.lua'
+
+[templates.hyprlang]
+input_path = '~/.config/matugen/templates/hyprlang.conf'
+output_path = '~/.config/hypr/colors_hyprlang.conf'
+
+[templates.mako]
+input_path = '~/.config/matugen/templates/mako'
+output_path = '~/.config/mako/colors'
+
+[templates.nvim]
+input_path = "~/.config/nvim/lua/matugen-template.lua"
+output_path = "~/.config/nvim/lua/matugen.lua"
+post_hook = 'pkill -SIGUSR1 nvim'
+
+[templates.kitty]
+input_path = "~/.config/matugen/templates/kitty.conf"
+output_path = '~/.config/kitty/themes/Matugen.conf'
+post_hook = "kitty +kitten themes --reload-in=all Matugen"
+
+[templates.vesktop]
+input_path = '~/.config/matugen/templates/discord.css'
+output_path = '~/.config/vesktop/themes/midnight-discord.css'
+
+[templates.gtk3]
+input_path = "~/.config/matugen/templates/gtk.css"
+output_path = '~/.config/gtk-3.0/colors.css'
+post_hook = 'gsettings set org.gnome.desktop.interface gtk-theme ""; gsettings set org.gnome.desktop.interface gtk-theme adw-gtk3-{{mode}}'
+
+[templates.gtk4]
+input_path = "~/.config/matugen/templates/gtk.css"
+output_path = '~/.config/gtk-4.0/colors.css'
+post_hook = '~/.config/matugen/post-hook-scripts/gtk-themes-reload.sh'
+
+[templates.qt5ct]
+input_path = '~/.config/matugen/templates/qt.conf'
+output_path = '~/.config/qt5ct/colors/matugen.conf'
+
+[templates.qt6ct]
+input_path = '~/.config/matugen/templates/qt.conf'
+output_path = '~/.config/qt6ct/colors/matugen.conf'
+
+[templates.kvantum_kvconfig]
+input_path = './templates/kvantum-colors.kvconfig'
+output_path = '~/.config/Kvantum/matugen/matugen.kvconfig'
+
+[templates.kvantum_svg]
+input_path = './templates/kvantum-colors.svg'
+output_path = '~/.config/Kvantum/matugen/matugen.svg'
+
+[templates.zen_userChrome]
+input_path = './templates/zen.css'
+output_path = '~/.config/zen/default/chrome/userChrome.css'

@@ -1,0 +1,10 @@
+{
+  "palette": {
+    "bg": "{{colors.surface.default.hex}}",
+    "bg_header": "{{colors.surface_container_high.default.hex}}",
+    "accent": "{{colors.primary.default.hex}}",
+    "ok": "{{colors.secondary.default.hex}}",
+    "mid": "{{colors.tertiary.default.hex}}",
+    "hi": "{{colors.error.default.hex}}"
+  }
+}

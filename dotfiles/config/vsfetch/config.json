@@ -1,0 +1,6 @@
+{
+  "extends": "~/dotfiles/.config/vsfetch/colors.json",
+  "layout": "left",
+  "bg_image": { "path": "~/dotfiles/.config/vsfetch/kirb.png", "opacity": 0.6 },
+  "sections": ["hardware", "desktop", "terminal", "uptime"]
+}

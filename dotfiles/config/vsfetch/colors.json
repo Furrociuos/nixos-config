@@ -1,0 +1,10 @@
+{
+  "palette": {
+    "bg": "#131318",
+    "bg_header": "#29292f",
+    "accent": "#bcc2ff",
+    "ok": "#c4c5dd",
+    "mid": "#e6bad6",
+    "hi": "#ffb4ab"
+  }
+}

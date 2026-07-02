@@ -1,0 +1,6 @@
+singleton Network 1.0 Network.qml
+singleton Bluetooth 1.0 Bluetooth.qml
+singleton Audio 1.0 Audio.qml
+singleton Battery 1.0 Battery.qml
+singleton BrightnessService 1.0 BrightnessService.qml
+singleton IdleService 1.0 IdleService.qml

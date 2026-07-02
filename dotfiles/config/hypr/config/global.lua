@@ -1,0 +1,28 @@
+Terminal = "kitty"
+FileManager = "dolphin"
+Browser = "zen-beta"
+Discord = "vesktop"
+GameLauncher = "pkill fuzzel || ~/dotfiles/bin/gaming.sh"
+
+RofiThemes = "~/.config/rofi/themes/"
+
+Font = "JetBrainsMono Nerd Font"
+
+Mod = "SUPER"
+
+function Close()
+	local w = hl.get_active_window()
+	if w ~= nil and w.title ~= "Steam Big Picture Mode" then
+		hl.dispatch(hl.dsp.window.close())
+	end
+end
+
+function Bind(keys, action, opts)
+	local o = { submap_universal = true }
+	if opts ~= nil then
+		for k, v in pairs(opts) do
+			o[k] = v
+		end
+	end
+	hl.bind(table.concat(keys, " + "), action, o)
+end

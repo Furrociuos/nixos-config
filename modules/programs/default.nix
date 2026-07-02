@@ -1,0 +1,7 @@
+{ ... }:
+
+{
+    imports = [
+    ./zenBrowser.nix
+    ];
+  }
