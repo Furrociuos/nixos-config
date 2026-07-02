@@ -17,6 +17,7 @@
     ./modules/programs
     ./modules/configs.nix
     ./modules/packages.nix
+    ./modules/bin.nix
   ];
 
 }
