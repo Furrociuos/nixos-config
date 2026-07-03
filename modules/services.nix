@@ -1,0 +1,19 @@
+{ config, pkgs, ... }:
+
+{
+    services.cliphist = {
+        enable = true;
+
+        systemdTargets = ["config.wayland.systemd.target"];
+
+        extraOptions = [
+          "max-dedupe-search"
+          "10"
+          "-max-items"
+          "100"
+        ];
+        
+        allowImages = true;
+
+      };
+  }

@@ -1,8 +1,6 @@
 {
-  description = "Home Manager configuration of furrociuos";
-
-  inputs = {
-    # Specify the source of Home Manager and Nixpkgs.
+	description = "NixOS System Config";
+	inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -12,37 +10,49 @@
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs = {
-        # IMPORTANT: To ensure compatibility with the latest Firefox version, use nixpkgs-unstable.
         nixpkgs.follows = "nixpkgs";
         home-manager.follows = "home-manager";
       };
     };
 
-    nixgl = {
-        url = "github:nix-community/nixGL";
-      };
-
     wlctl = {
         url = "github:aashish-thapa/wlctl";
       };
 
-  };
-
-  outputs =
-    { nixpkgs, home-manager, ... }@inputs:
-    let
-      system = "x86_64-linux";
-      pkgs = nixpkgs.legacyPackages.${system};
-    in
-    {
-      homeConfigurations."furrociuos" = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-
-        # Specify your home configuration modules here, for example,
-        # the path to your home.nix.
-        modules = [ ./home.nix ];
-
-        extraSpecialArgs = { inherit inputs; };
-      };
+    hyprland-preview-share-picker = {
+      url = "git+https://github.com/WhySoBad/hyprland-preview-share-picker?submodules=1";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    jovian = {
+      url = "github:Jovian-Experiments/Jovian-NixOS";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    boilr-custom = {
+      url = "github:Furrociuos/BoilR";   # or add /branch or ?rev=... to pin
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+	};
+
+	outputs = { self, nixpkgs, home-manager, jovian, ... }@ inputs: {
+		nixosConfigurations.cosmic-cove = nixpkgs.lib.nixosSystem {
+			system = "x86_64-linux";
+			specialArgs = { inherit inputs; };
+			modules = [
+				./configuration.nix
+        jovian.nixosModules.default
+				home-manager.nixosModules.home-manager
+				{
+					home-manager = {
+						useGlobalPkgs = true;
+						useUserPackages = true;
+						users.furrociuos = import ./home.nix;
+						backupFileExtension = "backup";
+						extraSpecialArgs = { inherit inputs; };
+					};
+				}
+			];
+		};
+	};
 }

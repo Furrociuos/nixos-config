@@ -1,6 +1,0 @@
-#!/bin/bash
-
-paru -Syu --noconfirm --sudoloop --devel
-protonplus update all
-flatpak upgrade -y
-hyprpm update
