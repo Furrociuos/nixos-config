@@ -3,6 +3,13 @@
 {
     hardware.graphics = {
         enable = true;
+        enable32Bit = true;
+        extraPackages = with pkgs; [
+          intel-media-driver
+          intel-vaapi-driver
+          nvidia-vaapi-driver
+          libvdpau-va-gl
+        ];
       };
 
     services.xserver.videoDrivers = ["nvidia"];
@@ -12,8 +19,8 @@
         powerManagement.enable = true;
         powerManagement.finegrained = true;
         open = true;
-        nvidiaSettings = true;
-        package = config.boot.kernelPackages.nvidiaPackages.stable;
+        nvidiaSettings = false;
+        package = config.boot.kernelPackages.nvidiaPackages.latest;
       };
 
     hardware.nvidia.prime = {

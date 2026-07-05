@@ -39,6 +39,13 @@ Row {
             }
         }
 
+        handle: Item {
+            x: slider.leftPadding + slider.visualPosition * (slider.availableWidth - width)
+            y: slider.topPadding + slider.availableHeight / 2 - height / 2
+            implicitWidth: 1
+            implicitHeight: 1
+        }
+
         MouseArea {
             anchors.fill: parent
         }

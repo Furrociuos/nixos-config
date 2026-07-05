@@ -51,8 +51,8 @@ hl.define_submap("Scrolling", function()
 	bind({ Mod, "CONTROL", "H" }, hl.dsp.layout("swapcol l"))
 	bind({ Mod, "Slash" }, hl.dsp.layout("promote"))
 
-	Bind({ Mod, "SHIFT", "mouse_down" }, hl.dsp.layout("focus l"))
-	Bind({ Mod, "SHIFT", "mouse_up" }, hl.dsp.layout("focus r"))
+	bind({ Mod, "SHIFT", "mouse_down" }, hl.dsp.layout("focus r"))
+	bind({ Mod, "SHIFT", "mouse_up" }, hl.dsp.layout("focus l"))
 
 	bind({ Mod, "L" }, hl.dsp.layout("focus r"))
 	bind({ Mod, "K" }, hl.dsp.layout("focus u"))

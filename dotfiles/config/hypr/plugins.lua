@@ -1,3 +1,4 @@
---require("config.plugins.hyprbars")
---require("config.plugins.dynamic-cursors")
-require("config.plugins.split-monitor-workspaces")
+require("plugins.dynamic-cursors")
+require("plugins.hyprbars")
+require("plugins.borders-plus-plus")
+require("plugins.split-monitor-workspaces-config")

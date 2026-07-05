@@ -32,6 +32,7 @@ hl.config({
 		force_default_wallpaper = 0,
 		background_color = surface,
 		focus_on_activate = false,
+		initial_workspace_tracking = 0,
 		vrr = 0,
 	},
 })

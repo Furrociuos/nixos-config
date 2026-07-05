@@ -20,19 +20,19 @@ Singleton {
     }
 
     function increaseVolume(percent: int): void {
-        root.sink.audio.volume = root.volumePercent != 100 ? root.volume + (percent / 100) : root.volume;
+        root.sink.audio.volume = Math.min(1, root.volume + (percent / 100));
     }
 
     function decreaseVolume(percent: int): void {
-        root.sink.audio.volume = root.volumePercent != 0 ? root.volume - (percent / 100) : root.volume;
+        root.sink.audio.volume = Math.min(1, root.volume - (percent / 100));;
     }
 
     function increaseInputVolume(percent: int): void {
-        root.source.audio.volume = root.inputVolumePercent != 100 ? root.inputVolume + (percent / 100) : root.inputVolume;
+        root.source.audio.volume = Math.min(1, root.inputVolume + (percent / 100));;
     }
 
     function decreaseInputVolume(percent: int): void {
-        root.source.audio.volume = root.inputVolumePercent != 0 ? root.inputVolume - (percent / 100) : root.inputVolume;
+        root.source.audio.volume = Math.min(1, root.inputVolume - (percent / 100));
     }
 
     function mute(device: string): void {

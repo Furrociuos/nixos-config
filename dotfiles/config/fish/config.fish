@@ -7,14 +7,6 @@ if status is-interactive
     export PATH="$HOME/.local/bin:$PATH"
     export PATH="$HOME/.cargo/bin/:$PATH"
 
-    alias gitsave='~/dotfiles/bin/gitSave.sh'
-    alias hyprcfg='nvim ~/.config/hypr'
-    alias niridots='y ~/dotfiles/.config/niri/'
-    alias dots='y ~/dotfiles'
-    alias hyprdots='y ~/dotfiles/.config/hypr'
-    alias pa='paru'
-    alias ua='update-all'
-
 end
 
 # yazi

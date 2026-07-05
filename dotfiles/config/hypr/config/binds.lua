@@ -36,6 +36,7 @@ hl.gesture({ fingers = 3, direction = "horizontal", action = "scroll_move" })
 Bind({ Mod, "Return" }, hl.dsp.exec_cmd(Terminal))
 Bind({ Mod, "E" }, hl.dsp.exec_cmd(FileManager))
 Bind({ Mod, "B" }, hl.dsp.exec_cmd(Browser))
+Bind({ Mod, "C" }, hl.dsp.exec_cmd(Discord))
 
 -- TUI
 Bind({ Mod, "V" }, hl.dsp.exec_cmd("pkill clipse || ghostty --class=term.float --title='Clipboard' -e clipse"))
@@ -66,8 +67,8 @@ Bind({ Mod, "i" }, hl.dsp.focus({ workspace = "m-1" }, { repeating = true }))
 Bind({ Mod, "SHIFT", "u" }, hl.dsp.window.move({ workspace = "m+1" }))
 Bind({ Mod, "SHIFT", "i" }, hl.dsp.window.move({ workspace = "m-1" }))
 
-Bind({ Mod, "mouse_up" }, hl.dsp.focus({ workspace = "m+1" }))
-Bind({ Mod, "mouse_down" }, hl.dsp.focus({ workspace = "m-1" }))
+Bind({ Mod, "mouse_up" }, hl.dsp.focus({ workspace = "m-1" }))
+Bind({ Mod, "mouse_down" }, hl.dsp.focus({ workspace = "m+1" }))
 
 -- Special Workspace
 Bind({ Mod, "S" }, hl.dsp.workspace.toggle_special("stash"))
@@ -86,13 +87,11 @@ Bind({ Mod, "Z" }, hl.dsp.workspace.toggle_special("spotify"))
 
 Bind({ Mod, "D" }, hl.dsp.workspace.toggle_special("fdm"))
 
-Bind({ Mod, "C" }, hl.dsp.workspace.toggle_special("discord"))
-
 -- Screenshot
-Bind({ "Print" }, hl.dsp.exec_cmd("grimblast copysave area -n"))
-Bind({ Mod, "Print" }, hl.dsp.exec_cmd("grimblast copysave active -n"))
-Bind({ "CONTROL", "Print" }, hl.dsp.exec_cmd("grimblast copysave output -n"))
-Bind({ "ALT", "Print" }, hl.dsp.exec_cmd("grimblast copysave screen -n"))
+Bind({ "Print" }, hl.dsp.exec_cmd("grimblast copysave area -n -f"))
+Bind({ Mod, "Print" }, hl.dsp.exec_cmd("grimblast copysave active -n -f"))
+Bind({ "CONTROL", "Print" }, hl.dsp.exec_cmd("grimblast copysave output -n -f"))
+Bind({ "ALT", "Print" }, hl.dsp.exec_cmd("grimblast copysave screen -n -f"))
 
 -- Media
 Bind({ Mod, "P" }, hl.dsp.exec_cmd("playerctl play-pause"))

@@ -8,15 +8,22 @@ let
 in
 
 {
-  environment.systemPackages = [ steamos-session-select ];
+  environment.systemPackages = [
+    steamos-session-select
+    pkgs.vulkan-tools
+    ];
 
   programs.steam = {
       enable = true;
+      gamescopeSession.enable = true;
     };
-  programs.gamescope.enable = true;
-  
-  jovian.decky-loader.enable = true;
-  jovian.decky-loader.user = "furrociuos";
+
+  jovian.decky-loader = {
+      enable = true;
+      extraPackages = [ pkgs.ffmpeg ];
+      user = "furrociuos";
+      stateDir = "/home/furrociuos/.config/decky-loader";
+    };
 
   systemd.services.steam-cef-debug = lib.mkIf config.jovian.decky-loader.enable {
     description = "Create Steam CEF debugging file";

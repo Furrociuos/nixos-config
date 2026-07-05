@@ -1,0 +1,17 @@
+{ pkgs, ... }:
+
+{
+  home.packages = with pkgs; [
+    davinci-resolve
+    kdePackages.kdenlive
+  ];
+
+  xdg.desktopEntries.davinci-resolve = {
+    name = "DaVinci Resolve";
+    exec = "env __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia QT_QPA_PLATFORM=xcb davinci-resolve %U";
+    icon = "davinci-resolve";  # reuses the icon already installed by the original package
+    comment = "Professional video editing, color, effects and audio";
+    categories = [ "AudioVideo" "AudioVideoEditing" ];
+    terminal = false;
+  };
+}

@@ -1,13 +1,20 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   home.packages = with pkgs; [
     mangohud
     protonplus
     heroic
-    lutris
     steam-rom-manager
     gamemode
-    libstrangle
+    umu-launcher
+    inputs.vk-layer-flimes.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
+
+    programs.lutris = {
+        enable = true;
+        extraPackages = with pkgs; [
+          vulkan-tools
+        ];
+      };
   }

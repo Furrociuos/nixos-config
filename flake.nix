@@ -2,6 +2,9 @@
 	description = "NixOS System Config";
 	inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    hyprland.url = "github:hyprwm/Hyprland";
+    qylock.url = "github:Darkkal44/qylock";
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -30,7 +33,26 @@
     };
 
     boilr-custom = {
-      url = "github:Furrociuos/BoilR";   # or add /branch or ?rev=... to pin
+      url = "github:Furrociuos/BoilR";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    vk-layer-flimes = {
+      url = "github:Furrociuos/vk-layer-flimes";
+    };
+
+    hyprland-plugins = {
+      url = "github:hyprwm/hyprland-plugins";
+      inputs.hyprland.follows = "hyprland";
+    };
+
+    hypr-dynamic-cursors = {
+        url = "github:VirtCode/hypr-dynamic-cursors";
+        inputs.hyprland.follows = "hyprland"; # to make sure that the plugin is built for the correct version of hyprland
+    };
+
+    hypr-kdeconnect-fix = {
+      url = "git+https://github.com/niversesu/hypr-kdeconnect-nix";      # or a github: URL once published
       inputs.nixpkgs.follows = "nixpkgs";
     };
 	};
@@ -41,7 +63,8 @@
 			specialArgs = { inherit inputs; };
 			modules = [
 				./configuration.nix
-        jovian.nixosModules.default
+        { nixpkgs.overlays = [ jovian.overlays.default ]; }
+        "${jovian}/modules/decky-loader.nix"
 				home-manager.nixosModules.home-manager
 				{
 					home-manager = {

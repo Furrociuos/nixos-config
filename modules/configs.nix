@@ -5,8 +5,8 @@
     create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
     configs = {
         nvim = "nvim";
-        hypr = "hypr";
         hyprland-preview-share-picker = "hyprland-preview-share-picker";
+	hypr = "hypr";
         quickshell = "quickshell";
         matugen = "matugen";
         fastfetch = "fastfetch";
@@ -32,4 +32,11 @@
       source = create_symlink "${dotfiles}/${subpath}";
       recursive = true;
       }) configs;
+
+  home.file = {
+      ".local/share/hypr" = {
+        source = create_symlink "${dotfiles}/hypr";
+        recursive = true;
+      };
+    };
   }
