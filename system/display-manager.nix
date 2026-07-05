@@ -6,7 +6,7 @@
   programs.qylock = {
     enable = true;
     theme = "enfield";
-    quickshell.enable = true;
+    quickshell.enable = false;
   };
 
   services.displayManager.sddm = {

@@ -1,9 +1,19 @@
 { config, pkgs, ... }:
 
 {
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.kernelPackages = pkgs.linuxPackages_latest;
-  boot.kernelModules = [ "ntsync" ];
-  boot.kernelParams = [ "intel_pstate=disable" ];
+
+  boot = {
+    loader.systemd-boot.enable = true;
+    loader.efi.canTouchEfiVariables = true;
+    kernelPackages = pkgs.linuxPackages_latest;
+    kernelModules = [ "ntsync" ];
+    kernelParams = [ "intel_pstate=disable" "quiet" "rd.udev.log_level=3" "rd.systemd.show_status=auto" ];
+
+    plymouth = {
+      enable = true;
+      };
+
+    consoleLogLevel = 3;
+      
+    };
 }

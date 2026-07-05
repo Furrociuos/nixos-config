@@ -36,6 +36,7 @@ PanelWindow {
        target: "powermenu"
        function toggle(): void {
            root.visible = !root.visible;
+           mainRow.index = 5;
        }
    }
 
@@ -92,9 +93,18 @@ PanelWindow {
                 fontColor: root.fontColor
                 focus: mainRow.index === 0
 
+                Rectangle {
+                    anchors.fill: parent
+                    radius: 20
+                    color: "transparent"
+                    border.color: root.accentColor
+                    visible: shutdownMouseArea.containsMouse
+                }
+
                 MouseArea {
                     id: shutdownMouseArea
                     anchors.fill: parent
+                    hoverEnabled: true
                     onClicked: {
                         if (mainRow.index === 0) {
                             root.visible = false;
@@ -124,9 +134,18 @@ PanelWindow {
                 fontColor: root.fontColor
                 focus: mainRow.index === 1
 
+                Rectangle {
+                    anchors.fill: parent
+                    radius: 20
+                    color: "transparent"
+                    border.color: root.accentColor
+                    visible: rebootMouseArea.containsMouse
+                }
+
                 MouseArea {
                     id: rebootMouseArea
                     anchors.fill: parent
+                    hoverEnabled: true
                     onClicked: {
                         if (mainRow.index === 1) {
                             root.visible = false;
@@ -156,9 +175,18 @@ PanelWindow {
                 fontColor: root.fontColor
                 focus: mainRow.index === 2
 
+                Rectangle {
+                    anchors.fill: parent
+                    radius: 20
+                    color: "transparent"
+                    border.color: root.accentColor
+                    visible: suspendMouseArea.containsMouse
+                }
+
                 MouseArea {
                     id: suspendMouseArea
                     anchors.fill: parent
+                    hoverEnabled: true
                     onClicked: {
                         if (mainRow.index === 2) {
                             root.visible = false;
@@ -188,9 +216,18 @@ PanelWindow {
                 fontColor: root.fontColor
                 focus: mainRow.index === 3
 
+                Rectangle {
+                    anchors.fill: parent
+                    radius: 20
+                    color: "transparent"
+                    border.color: root.accentColor
+                    visible: lockMouseArea.containsMouse
+                }
+
                 MouseArea {
                     id: lockMouseArea
                     anchors.fill: parent
+                    hoverEnabled: true
                     onClicked: {
                         if (mainRow.index === 3) {
                             root.visible = false;
@@ -220,9 +257,18 @@ PanelWindow {
                 fontColor: root.fontColor
                 focus: mainRow.index === 4
 
+                Rectangle {
+                    anchors.fill: parent
+                    radius: 20
+                    color: "transparent"
+                    border.color: root.accentColor
+                    visible: logoutMouseArea.containsMouse
+                }
+
                 MouseArea {
                     id: logoutMouseArea
                     anchors.fill: parent
+                    hoverEnabled: true
                     onClicked: {
                         if (mainRow.index === 4) {
                             root.visible = false;
@@ -231,13 +277,13 @@ PanelWindow {
                             mainRow.index = 4;
                         }
                     }
+                }
 
-                    Keys.onPressed: event => {
-                        if (event.key === Qt.Key_X) {
-                            event.accepted = mainRow.index === 4;
-                            root.visible = false;
-                            commands.logout();
-                        }
+                Keys.onPressed: event => {
+                    if (event.key === Qt.Key_X) {
+                        event.accepted = mainRow.index === 4;
+                        root.visible = false;
+                        commands.logout();
                     }
                 }
             }

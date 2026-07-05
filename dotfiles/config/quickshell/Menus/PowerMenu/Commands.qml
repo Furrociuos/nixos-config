@@ -1,6 +1,5 @@
 import QtQuick
 import Quickshell.Io
-import Quickshell.Hyprland
 
 Item {
     id: root
@@ -29,6 +28,12 @@ Item {
         running: false
     }
 
+    Process {
+        id: logout
+        command: ["hyprctl", "dispatch", "hl.dsp.exit()"]
+        running: false
+    }
+
     function shutdown() {
         shutdown.running = true
     }
@@ -46,6 +51,6 @@ Item {
     }
 
     function logout() {
-        Hyprland.dispatch("hl.dsp.exit()")
+        logout.running = true
     }
 }
