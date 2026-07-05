@@ -1,5 +1,5 @@
 Terminal = "kitty"
-FileManager = "dolphin"
+FileManager = "nautilus -w"
 Browser = "zen-beta"
 Discord = "vesktop"
 GameLauncher = "pkill fuzzel || ~/dotfiles/bin/gaming.sh"

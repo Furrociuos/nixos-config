@@ -5,7 +5,9 @@
 
     programs.zen-browser = {
         enable = true;
+
         profiles.default = {
+          sine.enable = true;
           settings = {
             browser = {
               download.panel.shown = false;

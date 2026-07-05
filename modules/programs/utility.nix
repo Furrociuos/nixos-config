@@ -8,11 +8,14 @@
       awww
       ripgrep
       grimblast
-      kdePackages.dolphin
-      kdePackages.ark
+      nautilus
+      nautilus-python
+      nautilus-open-any-terminal
+      file-roller
       gnome-disk-utility
       gnirehtet
       brightnessctl
+      persepolis
       inputs.boilr-custom.packages.${pkgs.stdenv.hostPlatform.system}.boilr
     ];
   }

@@ -19,9 +19,4 @@
 
     services.hypridle.enable = true;
     services.mako.enable = true;
-
-    services.kdeconnect = {
-        enable = true;
-        package = pkgs.kdePackages.kdeconnect-kde;
-    };
   }

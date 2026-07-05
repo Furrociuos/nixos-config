@@ -3,14 +3,14 @@
 let
   rebuildScript = pkgs.writeShellScriptBin "rebuild" ''
     #!/usr/bin/env bash
-      git -C ~/home-manager add ~/home-manager/.
-      sudo nixos-rebuild switch --flake ~/home-manager#cosmic-cove
+      git -C ~/nixos-config add ~/nixos-config/.
+      sudo nixos-rebuild switch --flake ~/nixos-config/#cosmic-cove
   '';
   upgradeScript = pkgs.writeShellScriptBin "upgrade" ''
     #!/usr/bin/env bash
-      git -C ~/home-manager add ~/home-manager/.
-      sudo nix flake update --flake ~/home-manager
-      sudo nixos-rebuild switch --flake ~/home-manager#cosmic-cove
+      git -C ~/nixos-config add ~/nixos-config/.
+      sudo nix flake update --flake ~/nixos-config
+      sudo nixos-rebuild switch --flake ~/nixos-config/#cosmic-cove
       flatpak update
       protonplus update all
   '';

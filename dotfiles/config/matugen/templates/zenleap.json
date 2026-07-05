@@ -1,0 +1,23 @@
+{
+  "_comment": "ZenLeap User Themes — add custom themes here. Use 'extends' to inherit from a built-in theme and override specific properties. Run ':reload-themes' in the command bar after editing. See all available properties at: https://github.com/yashas-salankimatt/ZenLeap#themes",
+  "matugen": {
+    "name": "Matugen",
+    "extends": "moonlight",
+    "accent": "{{colors.primary.default.hex}}",
+    "accentBright": "{{colors.primary_fixed.default.hex}}",
+    "bgBase": "{{colors.surface.default.hex}}",
+    "bgSurface": "{{colors.surface_container.default.hex}}",
+    "bgRaised": "{{colors.surface_container_high.default.hex}}",
+    "textPrimary": "{{colors.on_surface.default.hex}}",
+    "textSecondary": "{{colors.on_surface_variant.default.hex}}",
+    "highlight": "{{colors.primary_fixed.default.hex}}",
+    "selected": "{{colors.primary_fixed_dim.default.hex}}",
+    "mark": "{{colors.tertiary.default.hex}}",
+    "currentBadgeBg": "{{colors.secondary.default.hex}}",
+    "currentBadgeColor": "{{colors.on_secondary.default.hex}}",
+    "badgeBg": "{{colors.surface_bright.default.hex}}",
+    "badgeColor": "{{colors.on_surface_variant.default.hex}}",
+    "upBg": "{{colors.secondary_container.default.hex}}",
+    "downBg": "{{colors.tertiary_container.default.hex}}"
+  }
+}

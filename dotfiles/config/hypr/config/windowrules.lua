@@ -8,7 +8,11 @@ rule({ match = { class = "vesktop" }, focus_on_activate = true, monitor = "eDP-1
 rule({ match = { xwayland = true }, no_blur = true })
 rule({ match = { float = true }, animation = "popin 80%" })
 rule({ match = { class = "org.kde.kdeconnect.daemon" }, float = true })
-rule({ match = { class = "fdm" }, workspace = "special:fdm", focus_on_activate = true })
+rule({
+	match = { class = "com.github.persepolisdm.persepolis" },
+	workspace = "special:download",
+	focus_on_activate = true,
+})
 rule({ match = { title = "Authentication Required" }, float = true })
 
 rule({

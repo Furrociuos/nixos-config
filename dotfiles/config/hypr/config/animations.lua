@@ -40,7 +40,7 @@ hl.curve("spring", {
 -- animation_beziers
 animation_bezier("windows", true, 4, "easeOutQuint", "")
 animation_bezier("windowsIn", true, 4, "easeOutQuint", "slide up")
-animation_spring("windowsOut", true, 8, "spring", "popin 80%")
+animation_bezier("windowsOut", true, 4, "easeOutQuint", "gnomed")
 animation_bezier("windowsMove", true, 4, "easeOutQuint", "")
 animation_bezier("workspaces", true, 2.5, "easeInOutSine", "slidefadevert")
 animation_bezier("specialWorkspace", true, 2, "easeInOutSine", "fade")

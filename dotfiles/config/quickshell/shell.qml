@@ -8,6 +8,7 @@ import "Components/Workspaces"
 import "Components/Frame" as Frame
 import "Components/OSD" as OSD
 import "Menus/GameMode" as GameMode
+import "Menus/PowerMenu" as PowerMenu
 
 ShellRoot {
     id: shellRoot
@@ -48,6 +49,13 @@ ShellRoot {
         inactiveAccentColor: matugen.primaryContainer
         fontColor: matugen.foregroundPrimary
         errorColor: matugen.error
+    }
+
+    PowerMenu.Main {
+        backgroundColor: matugen.surface
+        containerColor: matugen.surfaceVariant
+        accentColor: matugen.primary
+        fontColor: matugen.foregroundPrimary
     }
 
     Frame.Corners {

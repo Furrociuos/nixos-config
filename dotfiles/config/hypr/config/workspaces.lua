@@ -21,10 +21,10 @@ hl.workspace_rule({
 })
 
 hl.workspace_rule({
-	workspace = "special:fdm",
+	workspace = "special:download",
 	layout = "monocle",
 	gaps_out = 100,
-	on_created_empty = "fdm",
+	on_created_empty = "persepolis",
 })
 
 hl.workspace_rule({

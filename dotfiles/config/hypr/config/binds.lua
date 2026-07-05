@@ -44,10 +44,10 @@ Bind({ Mod, "V" }, hl.dsp.exec_cmd("pkill clipse || ghostty --class=term.float -
 -- Shell
 Bind({ Mod, "Q" }, hl.dsp.exec_cmd("qs ipc call controlcenter toggle"))
 Bind({ Mod, "Grave" }, hl.dsp.exec_cmd("qs ipc call gamemode toggle"))
+Bind({ Mod, "SHIFT", "P" }, hl.dsp.exec_cmd("qs ipc call powermenu toggle"))
 
 -- Rofi
 Bind({ Mod, "Space" }, hl.dsp.exec_cmd("pkill rofi || rofi -show drun -theme " .. RofiThemes .. "launcher.rasi"))
-Bind({ Mod, "SHIFT", "P" }, hl.dsp.exec_cmd("pkill rofi || ~/dotfiles/bin/powermenu.sh"))
 
 -- Window
 Bind({ Mod, "W" }, function()
@@ -85,7 +85,7 @@ end)
 
 Bind({ Mod, "Z" }, hl.dsp.workspace.toggle_special("spotify"))
 
-Bind({ Mod, "D" }, hl.dsp.workspace.toggle_special("fdm"))
+Bind({ Mod, "D" }, hl.dsp.workspace.toggle_special("download"))
 
 -- Screenshot
 Bind({ "Print" }, hl.dsp.exec_cmd("grimblast copysave area -n -f"))

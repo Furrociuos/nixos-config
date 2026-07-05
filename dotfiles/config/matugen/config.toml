@@ -64,6 +64,11 @@ output_path = '~/.config/Kvantum/matugen/matugen.svg'
 input_path = './templates/zen.css'
 output_path = '~/.config/zen/default/chrome/userChrome.css'
 
+[templates.zenleap]
+input_path = '~/.config/matugen/templates/zenleap.json'
+output_path = '~/.config/zen/default/chrome/zenleap-themes.json'
+
 [templates.zed]
 input_path = './templates/zed.json'
 output_path = "~/.config/zed/themes/matugen-theme.json"
+
