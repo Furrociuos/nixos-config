@@ -1,1 +1,1 @@
-# home-manager
+# My Personal NixOS Dotfiles

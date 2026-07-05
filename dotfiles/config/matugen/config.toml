@@ -52,14 +52,6 @@ output_path = '~/.config/gtk-3.0/colors.css'
 input_path = "~/.config/matugen/templates/gtk.css"
 output_path = '~/.config/gtk-4.0/colors.css'
 
-[templates.qt5ct]
-input_path = '~/.config/matugen/templates/qt.conf'
-output_path = '~/.config/qt5ct/colors/matugen.conf'
-
-[templates.qt6ct]
-input_path = '~/.config/matugen/templates/qt.conf'
-output_path = '~/.config/qt6ct/colors/matugen.conf'
-
 [templates.kvantum_kvconfig]
 input_path = './templates/kvantum-colors.kvconfig'
 output_path = '~/.config/Kvantum/matugen/matugen.kvconfig'
@@ -71,3 +63,7 @@ output_path = '~/.config/Kvantum/matugen/matugen.svg'
 [templates.zen_userChrome]
 input_path = './templates/zen.css'
 output_path = '~/.config/zen/default/chrome/userChrome.css'
+
+[templates.zed]
+input_path = './templates/zed.json'
+output_path = "~/.config/zed/themes/matugen-theme.json"
