@@ -1,33 +1,43 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./system/hardware-configuration.nix
-      ./system/services.nix
-      ./system/shell.nix
-      ./system/graphics.nix
-      ./system/steam.nix
-      ./system/bluetooth.nix
-      ./system/power-management.nix
-      ./system/bootloader.nix
-      ./system/display-manager.nix
-      ./system/security.nix
-      ./system/nix-conf.nix
-      ./system/locale.nix
-      ./system/networking.nix
-      ./system/hyprland.nix
-      ./system/distrobox.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./system/hardware-configuration.nix
+    ./system/services.nix
+    ./system/shell.nix
+    ./system/graphics.nix
+    ./system/steam.nix
+    ./system/bluetooth.nix
+    ./system/power-management.nix
+    ./system/bootloader.nix
+    ./system/display-manager.nix
+    ./system/security.nix
+    ./system/nix-conf.nix
+    ./system/locale.nix
+    ./system/networking.nix
+    ./system/hyprland.nix
+    ./system/distrobox.nix
+  ];
 
   users.users."furrociuos" = {
     isNormalUser = true;
     description = "furrociuos";
-    extraGroups = [ "networkmanager" "wheel" "adbusers" ];
-    packages = with pkgs; [];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "adbusers"
+    ];
   };
 
-  environment.pathsToLink = [ "/share/applications" "/share/xdg-desktop-portal" ];
+  environment.sessionVariables = {
+      QT_QPA_PLATFORMTHEME = "qt6ct";
+  };
+
+  environment.pathsToLink = [
+    "/share/applications"
+    "/share/xdg-desktop-portal"
+  ];
 
   environment.systemPackages = with pkgs; [
     vim
@@ -37,8 +47,9 @@
     appimage-run
     lxqt.lxqt-policykit
     android-tools
+    gearlever
+    _7zz
   ];
-
 
   system.stateVersion = "26.05";
 

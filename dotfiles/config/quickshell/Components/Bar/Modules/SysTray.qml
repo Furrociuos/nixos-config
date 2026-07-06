@@ -28,7 +28,6 @@ ModuleBackground {
                 IconImage {
                     anchors.fill: parent
                     source: modelData.icon
-                    // Use IconImage from Quickshell.Widgets for better icon resolution
                 }
 
                 MouseArea {

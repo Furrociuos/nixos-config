@@ -1,10 +1,10 @@
-{ config, ... }:
+{ ... }:
 
 {
   home.file = {
-      ".themes" = {
-        source = ../dotfiles/themes;
-        recursive = true;
-      };
+    ".themes" = {
+      source = ../dotfiles/themes;
+      recursive = true;
     };
+  };
 }

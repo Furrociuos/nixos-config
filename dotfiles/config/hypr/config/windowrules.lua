@@ -9,7 +9,7 @@ rule({ match = { xwayland = true }, no_blur = true })
 rule({ match = { float = true }, animation = "popin 80%" })
 rule({ match = { class = "org.kde.kdeconnect.daemon" }, float = true })
 rule({
-	match = { class = "com.github.persepolisdm.persepolis" },
+	match = { class = "Uget-gtk" },
 	workspace = "special:download",
 	focus_on_activate = true,
 })

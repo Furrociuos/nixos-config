@@ -12,7 +12,7 @@ Mod = "SUPER"
 
 function Close()
 	local w = hl.get_active_window()
-	if w ~= nil and w.title ~= "Steam Big Picture Mode" then
+	if w ~= nil and w.class ~= "gamescope" then
 		hl.dispatch(hl.dsp.window.close())
 	end
 end

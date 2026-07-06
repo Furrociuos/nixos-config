@@ -1,10 +1,6 @@
 { config, pkgs, ... }:
 
 {
-  home.packages = with pkgs; [
-    papirus-icon-theme
-  ];
-
   home.pointerCursor = {
     gtk.enable = true;
     # x11.enable = true;
@@ -21,7 +17,7 @@
     };
 
     iconTheme = {
-      package = pkgs.adwaita-icon-theme;
+      package = pkgs.papirus-icon-theme;
       name = "Papirus";
     };
 

@@ -7,7 +7,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("dbus-update-activation-environment --systemd --all")
 
 	hl.exec_cmd("sleep 1s && " .. Discord .. " --start-minimized")
-	hl.exec_cmd("persepolis --tray")
+	hl.exec_cmd("uget-gtk")
 
 	hl.exec_cmd("udiskie")
 	hl.exec_cmd("nautilus --gapplication-service")

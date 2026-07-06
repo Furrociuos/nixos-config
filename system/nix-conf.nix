@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   nix.gc = {
@@ -7,7 +7,10 @@
     options = "--delete-older-than 2d";
   };
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   nixpkgs.config.permittedInsecurePackages = [
     "pnpm-9.15.9"
@@ -17,8 +20,8 @@
 
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
+    qt6.qtdeclarative
+    quickshell
+  ];
 
-];
-
-  
 }

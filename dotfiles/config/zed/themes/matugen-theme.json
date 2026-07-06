@@ -1,0 +1,908 @@
+// NOTE: This file uses JSONC-style inline comments for readability.
+{
+  "$schema": "https://zed.dev/schema/themes/v0.2.0.json",
+  "name": "Matugen Theme",
+  "author": "svturnring",
+  "themes": [
+    {
+      "name": "Matugen Dark",
+      "appearance": "dark",
+      // "style" groups tokens the Zed theme engine consumes. Sections
+      // below divide keys by their semantic purpose (accents, surfaces,
+      // controls, editor, terminal, VC statuses, syntax, etc.).
+      "style": {
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Accents
+        // Main accent palette used for emphasis and CTAs
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "accents": [
+          "#b6c4ff",
+          "#c2c5dd",
+          "#e3bada"
+        ],
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Backgrounds & Surfaces
+        // Base background and surface layers
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "background.appearance": "opaque",
+        "elevated_surface.background": "#292a2f",
+        "surface.background": "#121318",
+        "background": "#181a21",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Text & Iconography
+        // Text colors for normal, muted, disabled, and accent states
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "text": "#e3e1e9",
+        "text.muted": "#c6c6d0",
+        "text.placeholder": "#c6c6d099",
+        "text.disabled": "#e3e1e960",
+        "text.accent": "#b6c4ff",
+        "icon": "#e3e1e9",
+        "icon.muted": "#c6c6d0",
+        "icon.disabled": "#e3e1e960",
+        "icon.placeholder": "#c6c6d080",
+        "icon.accent": "#b6c4ff",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Syntax Highlighting
+        // Mapping of token types to colors and text styles
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "syntax": {
+          // Function and method names (definitions and calls)
+          "function": {
+            "color": "#b6c4ff",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Language keywords (if, for, return, class, etc.)
+          "keyword": {
+            "color": "#c2c5dd",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Variable names and identifiers
+          "variable": {
+            "color": "#e3e1e9",
+            "font_style": null,
+            "font_weight": null
+          },
+          // String literals ("text", 'text', `text`)
+          "string": {
+            "color": "#e3bada",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Numeric literals (integers, floats, hex, binary)
+          "number": {
+            "color": "#ffd7f6",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Primitive values: true, false, null, undefined
+          "boolean": {
+            "color": "#e3bada",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Type annotations and declarations (int, string, MyClass, etc.)
+          "type": {
+            "color": "#dce1ff",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Object properties and struct fields
+          "property": {
+            "color": "#e3e1e9",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Constants and immutable values (SCREAMING_SNAKE_CASE, const)
+          "constant": {
+            "color": "#e3bada",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Single-line and block comments
+          "comment": {
+            "color": "#c6c6d0",
+            "font_style": "italic",
+            "font_weight": null
+          },
+          // Documentation comments (JSDoc, docstrings, etc.)
+          "comment.doc": {
+            "color": "#c6c6d0",
+            "font_style": "italic",
+            "font_weight": null
+          },
+          // Operators (+, -, *, /, ==, &&, etc.)
+          "operator": {
+            "color": "#c6c6d0",
+            "font_style": null,
+            "font_weight": null
+          },
+          // General punctuation (commas, semicolons, etc.)
+          "punctuation": {
+            "color": "#c6c6d0",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Brackets and braces: (), {}, []
+          "punctuation.bracket": {
+            "color": "#dee1f9",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Delimiters: commas, semicolons, colons
+          "punctuation.delimiter": {
+            "color": "#c6c6d0",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Special punctuation (template string delimiters, etc.)
+          "punctuation.special": {
+            "color": "#c2c5dd",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Escape sequences in strings (\n, \t, \", \, etc.)
+          "string.escape": {
+            "color": "#e3bada",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Regular expression patterns
+          "string.regex": {
+            "color": "#ffd7f6",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Special string types (raw strings, format strings, etc.)
+          "string.special": {
+            "color": "#ffd7f6",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Class constructors and initializers
+          "constructor": {
+            "color": "#c2c5dd",
+            "font_style": null,
+            "font_weight": null
+          },
+          // HTML/XML tags (<div>, </span>, etc.)
+          "tag": {
+            "color": "#c2c5dd",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Italic text in Markdown/docs (emphasis, *text*)
+          "emphasis": {
+            "color": "#b6c4ff",
+            "font_style": "italic",
+            "font_weight": null
+          },
+          // Bold text in Markdown/docs (strong emphasis, **text**)
+          "emphasis.strong": {
+            "color": "#b6c4ff",
+            "font_style": null,
+            "font_weight": 700
+          },
+          // Markdown list markers (-, *, 1., etc.)
+          "punctuation.list_marker": {
+            "color": "#c6c6d0",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Plain text in structured documents (Markdown content, etc.)
+          "text.literal": {
+            "color": "#e3bada",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Special variables (this, self, super, etc.)
+          "variable.special": {
+            "color": "#b6c4ff",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Symbols in Lisp/Ruby (:symbol, 'symbol)
+          "string.special.symbol": {
+            "color": "#e3bada",
+            "font_style": null,
+            "font_weight": null
+          }
+        },
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Editor UI
+        // Gutter, guides, active/highlighted lines, and document highlights
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "editor.foreground": "#e3e1e9",
+        "editor.background": "#181a21",
+        "editor.gutter.background": "#181a21",
+        "editor.subheader.background": "#1e1f25",
+        "editor.indent_guide": "#45464f60",
+        "editor.indent_guide_active": "#45464f70",
+        "editor.active_line.background": "#28293060",
+        "editor.highlighted_line.background": "#292a2f60",
+        "editor.line_number": "#c6c6d0",
+        "editor.active_line_number": "#b6c4ff",
+        "editor.invisible": "#45464f80",
+        "editor.wrap_guide": "#45464f40",
+        "editor.active_wrap_guide": "#45464f80",
+        "editor.document_highlight.read_background": "#35447960",
+        "editor.document_highlight.write_background": "#42465980",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Element States
+        // Normal / hover / active / selected / disabled variants
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "element.background": "#1e1f25",
+        "element.hover": "#181a21",
+        "element.active": "#34343a",
+        "element.selected": "#1e202a",
+        "element.disabled": "#45464f",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Borders & Focus Visuals
+        // Border states for focused, selected, and disabled elements
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "border": "#45464f70",
+        "border.variant": "#45464f70",
+        "border.focused": "#b6c4ff",
+        "border.selected": "#b6c4ff",
+        "border.transparent": "#45464f40",
+        "border.disabled": "#45464f60",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Status Indicators: Error
+        // Colors for error states and notifications
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "error": "#ffb4ab",
+        "error.background": "#93000a",
+        "error.border": "#ffdad6",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Status Indicators: Warning
+        // Colors for warning states and notifications
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "warning": "#e3bada",
+        "warning.background": "#5b3d5780",
+        "warning.border": "#ffd7f6",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Status Indicators: Success
+        // Colors for success states and notifications
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "success": "#e3bada",
+        "success.background": "#5b3d5780",
+        "success.border": "#ffd7f6",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Status Indicators: Hint
+        // Colors for hint states and inline suggestions
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "hint": "#b6c4ff",
+        "hint.background": "#35447980",
+        "hint.border": "#dce1ff",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Status Indicators: Info
+        // Colors for informational states and notifications
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "info": "#b6c4ff",
+        "info.background": "#35447980",
+        "info.border": "#dce1ff",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Diff Highlights
+        // Colors used by diff views: inline hunk highlights, background overlays
+        // and conflict markers. Background values commonly include an alpha
+        // suffix (e.g. `...hex}}80`) to produce semi-transparent overlays.
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "conflict": "#ffb4ab",
+        "conflict.background": "#93000a80",
+        "conflict.border": "#ffdad6",
+        "deleted": "#ffb4ab",
+        "deleted.background": "#93000a80",
+        "deleted.border": "#ffdad6",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Version Control: Created/Added
+        // Colors for newly created or added files/lines in VC systems
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "created": "#e3bada",
+        "created.background": "#5b3d5780",
+        "created.border": "#ffd7f6",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Version Control: Modified
+        // Colors for modified files/lines in VC systems
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "modified": "#b6c4ff",
+        "modified.background": "#42465980",
+        "modified.border": "#dee1f9",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Version Control: Renamed
+        // Colors for renamed files/paths in VC systems
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "renamed": "#c2c5dd",
+        "renamed.border": "#dee1f9",
+        "renamed.background": "#42465980",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Version Control: Ignored/Unreachable/Hidden
+        // Colors for ignored, unreachable, or hidden files/entries
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "ignored": "#c6c6d060",
+        "ignored.background": "#45464f40",
+        "ignored.border": "#45464f40",
+        "unreachable": "#c6c6d060",
+        "unreachable.background": "#45464f40",
+        "unreachable.border": "#45464f60",
+        "hidden": "#45464f70",
+        "hidden.border": "#45464f60",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Terminal Colors
+        // Background, foreground, and ANSI color mapping
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "terminal.background": "#181a21",
+        "terminal.foreground": "#e3e1e9",
+        "terminal.bright_foreground": "#e3e1e9",
+        "terminal.dim_foreground": "#c6c6d0",
+        "terminal.ansi.black": "#121318",
+        "terminal.ansi.bright_black": "#292a2f",
+        "terminal.ansi.dim_black": "#121318",
+        "terminal.ansi.red": "#ffb4ab",
+        "terminal.ansi.bright_red": "#ffb4ab",
+        "terminal.ansi.dim_red": "#ffdad6",
+        "terminal.ansi.green": "#e3bada",
+        "terminal.ansi.bright_green": "#e3bada",
+        "terminal.ansi.dim_green": "#ffd7f6",
+        "terminal.ansi.yellow": "#e3bada",
+        "terminal.ansi.bright_yellow": "#ffd7f6",
+        "terminal.ansi.dim_yellow": "#2c122a",
+        "terminal.ansi.blue": "#b6c4ff",
+        "terminal.ansi.bright_blue": "#b6c4ff",
+        "terminal.ansi.dim_blue": "#dce1ff",
+        "terminal.ansi.magenta": "#c2c5dd",
+        "terminal.ansi.bright_magenta": "#c2c5dd",
+        "terminal.ansi.dim_magenta": "#dee1f9",
+        "terminal.ansi.cyan": "#b6c4ff",
+        "terminal.ansi.bright_cyan": "#dce1ff",
+        "terminal.ansi.dim_cyan": "#354479",
+        "terminal.ansi.white": "#e3e1e9",
+        "terminal.ansi.bright_white": "#e3e1e9",
+        "terminal.ansi.dim_white": "#c6c6d0",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // App Chrome
+        // Status bar, title bar, toolbar, and tab styling
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "status_bar.background": "#121318",
+        "title_bar.background": "#121318",
+        "title_bar.inactive_background": "#121318",
+        "toolbar.background": "#181a21",
+        "tab_bar.background": "#121318",
+        "tab.inactive_background": "#181a21",
+        "tab.active_background": "#181a21",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Search, Panels & Panes
+        // Search highlight and side panel styling
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "search.match_background": "#5b3d5780",
+        "panel.background": "#121318",
+        "panel.focused_border": "#b6c4ff",
+        "pane.focused_border": "#b6c4ff",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Scrollbars
+        // Thumb, hover, and track colors for scrollbars
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "scrollbar.thumb.background": "#33333b80",
+        "scrollbar.thumb.hover_background": "#33333b",
+        "scrollbar.thumb.border": "#45464f40",
+        "scrollbar.track.background": "#181a21",
+        "scrollbar.track.border": "#45464f50",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Ghost Elements & Drop Targets
+        // Transparent/subtle elements and drag-drop indicators
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "drop_target.background": "#35447980",
+        "ghost_element.background": null,
+        "ghost_element.hover": "#282930",
+        "ghost_element.active": "#b6c4ff",
+        "ghost_element.selected": "#42465980",
+        "ghost_element.disabled": "#45464f60",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Links
+        // Hover/focus state for inline links, reference previews and clickable items.
+        // Use a high-contrast accent color (primary) so links remain visible on
+        // varying surface layers and editor backgrounds.
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "link_text.hover": "#b6c4ff",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Collaborative Player Cursors & Selections
+        // Colors for multi-user cursors and selections in collaborative editing
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "players": [
+          {
+            "cursor": "#b6c4ff",
+            "background": "#35447980",
+            "selection": "#35447960"
+          },
+          {
+            "cursor": "#c2c5dd",
+            "background": "#42465980",
+            "selection": "#42465960"
+          }
+        ],
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Predictive/AI Markers
+        // Colors for AI-generated or predictive code suggestions
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "predictive": "#c6c6d080",
+        "predictive.border": "#45464f70",
+        "predictive.background": "#34343a80"
+      }
+    },
+    {
+      "name": "Matugen Light",
+      "appearance": "light",
+      // "style" groups tokens the Zed theme engine consumes. Sections
+      // below divide keys by their semantic purpose (accents, surfaces,
+      // controls, editor, terminal, VC statuses, syntax, etc.).
+      "style": {
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Accents
+        // Main accent palette used for emphasis and CTAs
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "accents": [
+          "#4d5c92",
+          "#595d72",
+          "#75546f"
+        ],
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Backgrounds & Surfaces
+        // Base background and surface layers
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "background.appearance": "opaque",
+        "elevated_surface.background": "#e9e7ef",
+        "surface.background": "#faf8ff",
+        "background": "#f4f3fa",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Text & Iconography
+        // Text colors for normal, muted, disabled, and accent states
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "text": "#1a1b21",
+        "text.muted": "#45464f",
+        "text.placeholder": "#45464f99",
+        "text.disabled": "#1a1b2160",
+        "text.accent": "#4d5c92",
+        "icon": "#1a1b21",
+        "icon.muted": "#45464f",
+        "icon.disabled": "#1a1b2160",
+        "icon.placeholder": "#45464f80",
+        "icon.accent": "#4d5c92",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Syntax Highlighting
+        // Mapping of token types to colors and text styles
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "syntax": {
+          // Function and method names (definitions and calls)
+          "function": {
+            "color": "#4d5c92",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Language keywords (if, for, return, class, etc.)
+          "keyword": {
+            "color": "#595d72",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Variable names and identifiers
+          "variable": {
+            "color": "#1a1b21",
+            "font_style": null,
+            "font_weight": null
+          },
+          // String literals ("text", 'text', `text`)
+          "string": {
+            "color": "#75546f",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Numeric literals (integers, floats, hex, binary)
+          "number": {
+            "color": "#ffd7f6",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Primitive values: true, false, null, undefined
+          "boolean": {
+            "color": "#75546f",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Type annotations and declarations (int, string, MyClass, etc.)
+          "type": {
+            "color": "#dce1ff",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Object properties and struct fields
+          "property": {
+            "color": "#1a1b21",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Constants and immutable values (SCREAMING_SNAKE_CASE, const)
+          "constant": {
+            "color": "#75546f",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Single-line and block comments
+          "comment": {
+            "color": "#45464f",
+            "font_style": "italic",
+            "font_weight": null
+          },
+          // Documentation comments (JSDoc, docstrings, etc.)
+          "comment.doc": {
+            "color": "#45464f",
+            "font_style": "italic",
+            "font_weight": null
+          },
+          // Operators (+, -, *, /, ==, &&, etc.)
+          "operator": {
+            "color": "#45464f",
+            "font_style": null,
+            "font_weight": null
+          },
+          // General punctuation (commas, semicolons, etc.)
+          "punctuation": {
+            "color": "#45464f",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Brackets and braces: (), {}, []
+          "punctuation.bracket": {
+            "color": "#dee1f9",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Delimiters: commas, semicolons, colons
+          "punctuation.delimiter": {
+            "color": "#45464f",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Special punctuation (template string delimiters, etc.)
+          "punctuation.special": {
+            "color": "#595d72",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Escape sequences in strings (\n, \t, \", \, etc.)
+          "string.escape": {
+            "color": "#e3bada",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Regular expression patterns
+          "string.regex": {
+            "color": "#ffd7f6",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Special string types (raw strings, format strings, etc.)
+          "string.special": {
+            "color": "#2c122a",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Class constructors and initializers
+          "constructor": {
+            "color": "#595d72",
+            "font_style": null,
+            "font_weight": null
+          },
+          // HTML/XML tags (<div>, </span>, etc.)
+          "tag": {
+            "color": "#595d72",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Italic text in Markdown/docs (emphasis, *text*)
+          "emphasis": {
+            "color": "#4d5c92",
+            "font_style": "italic",
+            "font_weight": null
+          },
+          // Bold text in Markdown/docs (strong emphasis, **text**)
+          "emphasis.strong": {
+            "color": "#4d5c92",
+            "font_style": null,
+            "font_weight": 700
+          },
+          // Markdown list markers (-, *, 1., etc.)
+          "punctuation.list_marker": {
+            "color": "#45464f",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Plain text in structured documents (Markdown content, etc.)
+          "text.literal": {
+            "color": "#75546f",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Special variables (this, self, super, etc.)
+          "variable.special": {
+            "color": "#4d5c92",
+            "font_style": null,
+            "font_weight": null
+          },
+          // Symbols in Lisp/Ruby (:symbol, 'symbol)
+          "string.special.symbol": {
+            "color": "#75546f",
+            "font_style": null,
+            "font_weight": null
+          }
+        },
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Editor UI
+        // Gutter, guides, active/highlighted lines, and document highlights
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "editor.foreground": "#1a1b21",
+        "editor.background": "#f4f3fa",
+        "editor.gutter.background": "#f4f3fa",
+        "editor.subheader.background": "#eeedf4",
+        "editor.indent_guide": "#c6c6d060",
+        "editor.indent_guide_active": "#c6c6d0",
+        "editor.active_line.background": "#e9e7ef80",
+        "editor.highlighted_line.background": "#e9e7ef60",
+        "editor.line_number": "#45464f",
+        "editor.active_line_number": "#4d5c92",
+        "editor.invisible": "#c6c6d080",
+        "editor.wrap_guide": "#c6c6d040",
+        "editor.active_wrap_guide": "#c6c6d080",
+        "editor.document_highlight.read_background": "#dce1ff60",
+        "editor.document_highlight.write_background": "#dee1f980",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Element States
+        // Normal / hover / active / selected / disabled variants
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "element.background": "#eeedf4",
+        "element.hover": "#e9e7ef",
+        "element.active": "#e3e1e9",
+        "element.selected": "#dee1f9",
+        "element.disabled": "#e2e1ec",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Borders & Focus Visuals
+        // Border states for focused, selected, and disabled elements
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "border": "#c6c6d0",
+        "border.variant": "#c6c6d0",
+        "border.focused": "#4d5c92",
+        "border.selected": "#4d5c92",
+        "border.transparent": "#c6c6d040",
+        "border.disabled": "#c6c6d060",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Status Indicators: Error
+        // Colors for error states and notifications
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "error": "#ba1a1a",
+        "error.background": "#ffdad6",
+        "error.border": "#410002",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Status Indicators: Warning
+        // Colors for warning states and notifications
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "warning": "#e3bada",
+        "warning.background": "#ffd7f680",
+        "warning.border": "#2c122a",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Status Indicators: Success
+        // Colors for success states and notifications
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "success": "#75546f",
+        "success.background": "#ffd7f680",
+        "success.border": "#2c122a",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Status Indicators: Hint
+        // Colors for hint states and inline suggestions
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "hint": "#4d5c92",
+        "hint.background": "#dce1ff80",
+        "hint.border": "#03174b",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Status Indicators: Info
+        // Colors for informational states and notifications
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "info": "#4d5c92",
+        "info.background": "#dce1ff80",
+        "info.border": "#03174b",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Diff Highlights
+        // Colors used by diff views: inline hunk highlights, background overlays
+        // and conflict markers. Background values commonly include an alpha
+        // suffix (e.g. `...hex}}80`) to produce semi-transparent overlays.
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "conflict": "#ba1a1a",
+        "conflict.background": "#ffdad680",
+        "conflict.border": "#410002",
+        "deleted": "#ba1a1a",
+        "deleted.background": "#ffdad680",
+        "deleted.border": "#410002",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Version Control: Created/Added
+        // Colors for newly created or added files/lines in VC systems
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "created": "#75546f",
+        "created.background": "#ffd7f680",
+        "created.border": "#2c122a",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Version Control: Modified
+        // Colors for modified files/lines in VC systems
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "modified": "#595d72",
+        "modified.background": "#dee1f980",
+        "modified.border": "#161b2c",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Version Control: Renamed
+        // Colors for renamed files/paths in VC systems
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "renamed": "#595d72",
+        "renamed.border": "#161b2c",
+        "renamed.background": "#dee1f980",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Version Control: Ignored/Unreachable/Hidden
+        // Colors for ignored, unreachable, or hidden files/entries
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "ignored": "#45464f60",
+        "ignored.background": "#e2e1ec40",
+        "ignored.border": "#c6c6d040",
+        "unreachable": "#45464f60",
+        "unreachable.background": "#e2e1ec40",
+        "unreachable.border": "#c6c6d060",
+        "hidden": "#c6c6d0",
+        "hidden.border": "#c6c6d060",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Terminal Colors
+        // Background, foreground, and ANSI color mapping
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "terminal.background": "#f4f3fa",
+        "terminal.foreground": "#1a1b21",
+        "terminal.bright_foreground": "#1a1b21",
+        "terminal.dim_foreground": "#45464f",
+        "terminal.ansi.black": "#dad9e0",
+        "terminal.ansi.bright_black": "#e9e7ef",
+        "terminal.ansi.dim_black": "#faf8ff",
+        "terminal.ansi.red": "#ba1a1a",
+        "terminal.ansi.bright_red": "#ba1a1a",
+        "terminal.ansi.dim_red": "#410002",
+        "terminal.ansi.green": "#75546f",
+        "terminal.ansi.bright_green": "#75546f",
+        "terminal.ansi.dim_green": "#2c122a",
+        "terminal.ansi.yellow": "#e3bada",
+        "terminal.ansi.bright_yellow": "#ffd7f6",
+        "terminal.ansi.dim_yellow": "#2c122a",
+        "terminal.ansi.blue": "#4d5c92",
+        "terminal.ansi.bright_blue": "#4d5c92",
+        "terminal.ansi.dim_blue": "#03174b",
+        "terminal.ansi.magenta": "#595d72",
+        "terminal.ansi.bright_magenta": "#595d72",
+        "terminal.ansi.dim_magenta": "#161b2c",
+        "terminal.ansi.cyan": "#b6c4ff",
+        "terminal.ansi.bright_cyan": "#dce1ff",
+        "terminal.ansi.dim_cyan": "#354479",
+        "terminal.ansi.white": "#1a1b21",
+        "terminal.ansi.bright_white": "#1a1b21",
+        "terminal.ansi.dim_white": "#45464f",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // App Chrome
+        // Status bar, title bar, toolbar, and tab styling
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "status_bar.background": "#faf8ff",
+        "title_bar.background": "#faf8ff",
+        "title_bar.inactive_background": "#dad9e0",
+        "toolbar.background": "#f4f3fa",
+        "tab_bar.background": "#eeedf4",
+        "tab.inactive_background": "#f4f3fa",
+        "tab.active_background": "#e9e7ef",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Search, Panels & Panes
+        // Search highlight and side panel styling
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "search.match_background": "#ffd7f680",
+        "panel.background": "#f4f3fa",
+        "panel.focused_border": "#4d5c92",
+        "pane.focused_border": "#4d5c92",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Scrollbars
+        // Thumb, hover, and track colors for scrollbars
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "scrollbar.thumb.background": "#45464f80",
+        "scrollbar.thumb.hover_background": "#45464fc0",
+        "scrollbar.thumb.border": "#c6c6d040",
+        "scrollbar.track.background": "#eeedf4",
+        "scrollbar.track.border": "#c6c6d020",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Ghost Elements & Drop Targets
+        // Transparent/subtle elements and drag-drop indicators
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "drop_target.background": "#dce1ff80",
+        "ghost_element.background": null,
+        "ghost_element.hover": "#eeedf480",
+        "ghost_element.active": "#e9e7ef",
+        "ghost_element.selected": "#dee1f980",
+        "ghost_element.disabled": "#e2e1ec60",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Links
+        // Hover/focus state for inline links, reference previews and clickable items.
+        // Use a high-contrast accent color (primary) so links remain visible on
+        // varying surface layers and editor backgrounds.
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "link_text.hover": "#4d5c92",
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Collaborative Player Cursors & Selections
+        // Colors for multi-user cursors and selections in collaborative editing
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "players": [
+          {
+            "cursor": "#4d5c92",
+            "background": "#dce1ff80",
+            "selection": "#dce1ff60"
+          },
+          {
+            "cursor": "#595d72",
+            "background": "#dee1f980",
+            "selection": "#dee1f960"
+          }
+        ],
+
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        // Predictive/AI Markers
+        // Colors for AI-generated or predictive code suggestions
+        // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        "predictive": "#45464f80",
+        "predictive.border": "#c6c6d0",
+        "predictive.background": "#e3e1e980"
+      }
+    }
+  ]
+}

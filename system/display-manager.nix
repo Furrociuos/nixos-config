@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ inputs, ... }:
 
 {
   imports = [ inputs.qylock.nixosModules.default ];
@@ -10,10 +10,10 @@
   };
 
   services.displayManager.sddm = {
+    enable = true;
+    wayland = {
       enable = true;
-      wayland = {
-          enable = true;
-          compositor = "kwin";
-        };
+      compositor = "kwin";
     };
+  };
 }

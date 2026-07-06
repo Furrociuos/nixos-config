@@ -8,6 +8,7 @@
     steam-rom-manager
     gamemode
     umu-launcher
+    eden
     inputs.vk-layer-flimes.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
 

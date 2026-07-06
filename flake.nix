@@ -2,6 +2,7 @@
 	description = "NixOS System Config";
 	inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     qylock.url = "github:Darkkal44/qylock";
 
     home-manager = {
@@ -46,14 +47,14 @@
     };
 	};
 
-	outputs = { self, nixpkgs, home-manager, jovian, ... }@ inputs: {
+	outputs = { self, nixpkgs, chaotic, home-manager, jovian, ... }@ inputs: {
 		nixosConfigurations.cosmic-cove = nixpkgs.lib.nixosSystem {
 			system = "x86_64-linux";
 			specialArgs = { inherit inputs; };
 			modules = [
 				./configuration.nix
-        { nixpkgs.overlays = [ jovian.overlays.default ]; }
-        "${jovian}/modules/decky-loader.nix"
+        chaotic.nixosModules.default
+        jovian.nixosModules.default
 				home-manager.nixosModules.home-manager
 				{
 					home-manager = {

@@ -22,9 +22,10 @@ hl.workspace_rule({
 
 hl.workspace_rule({
 	workspace = "special:download",
-	layout = "monocle",
+	layout = "scrolling",
 	gaps_out = 100,
-	on_created_empty = "persepolis",
+	gaps_in = 100,
+	on_created_empty = "uget-gtk",
 })
 
 hl.workspace_rule({
@@ -46,6 +47,12 @@ hl.window_rule({
 	match = { workspace = "special:stash" },
 	scrolling_width = 1.0,
 	stay_focused = true,
+})
+
+hl.window_rule({
+	name = "special (download)",
+	match = { workspace = "special:download" },
+	scrolling_width = 1.0,
 })
 
 -- Workspace Functions

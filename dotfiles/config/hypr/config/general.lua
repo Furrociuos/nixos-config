@@ -23,7 +23,7 @@ hl.config({
 		},
 	},
 	render = {
-		direct_scanout = 0,
+		direct_scanout = 2,
 	},
 
 	misc = {

@@ -15,7 +15,7 @@
       gnome-disk-utility
       gnirehtet
       brightnessctl
-      persepolis
+      playerctl
       inputs.boilr-custom.packages.${pkgs.stdenv.hostPlatform.system}.boilr
     ];
   }

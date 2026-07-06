@@ -7,9 +7,6 @@
 
   home.stateVersion = "26.05"; # Please read the comment before changing.
 
-  home.sessionVariables = {
-    EDITOR = "nvim";
-  };
 
   programs.home-manager.enable = true;
 
@@ -20,6 +17,8 @@
     ./modules/packages.nix
     ./modules/configs.nix
     ./modules/others.nix
+    ./modules/gtk.nix
+    ./modules/qt.nix
   ];
 
 }

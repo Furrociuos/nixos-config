@@ -60,10 +60,6 @@ output_path = '~/.config/Kvantum/matugen/matugen.kvconfig'
 input_path = './templates/kvantum-colors.svg'
 output_path = '~/.config/Kvantum/matugen/matugen.svg'
 
-[templates.zen_userChrome]
-input_path = './templates/zen.css'
-output_path = '~/.config/zen/default/chrome/userChrome.css'
-
 [templates.zenleap]
 input_path = '~/.config/matugen/templates/zenleap.json'
 output_path = '~/.config/zen/default/chrome/zenleap-themes.json'
@@ -72,3 +68,10 @@ output_path = '~/.config/zen/default/chrome/zenleap-themes.json'
 input_path = './templates/zed.json'
 output_path = "~/.config/zed/themes/matugen-theme.json"
 
+[templates.qt5ct]
+input_path = './templates/qt.conf'
+output_path = '~/.config/qt5ct/colors/matugen.conf'
+
+[templates.qt6ct]
+input_path = './templates/qt.conf'
+output_path = '~/.config/qt6ct/colors/matugen.conf'

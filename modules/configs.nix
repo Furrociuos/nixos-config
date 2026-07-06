@@ -6,7 +6,7 @@
     configs = {
         nvim = "nvim";
         hyprland-preview-share-picker = "hyprland-preview-share-picker";
-	hypr = "hypr";
+	      hypr = "hypr";
         quickshell = "quickshell";
         matugen = "matugen";
         fastfetch = "fastfetch";
@@ -24,6 +24,7 @@
         xdg-desktop-portal = "xdg-desktop-portal";
         yazi = "yazi";
         rofi = "rofi";
+        zed = "zed";
       };
   in
 
@@ -32,11 +33,4 @@
       source = create_symlink "${dotfiles}/${subpath}";
       recursive = true;
       }) configs;
-
-  home.file = {
-      ".local/share/hypr" = {
-        source = create_symlink "${dotfiles}/hypr";
-        recursive = true;
-      };
-    };
   }

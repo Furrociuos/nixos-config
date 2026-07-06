@@ -3,7 +3,6 @@
 {
     home.packages = with pkgs; [
       neovim
-      zed-editor
       nil
       nixd
       nixpkgs-fmt
@@ -13,5 +12,10 @@
       stylua
       gcc
       nodejs
+      qt6.qtdeclarative
     ];
+
+      programs.zed-editor = {
+          enable = true;
+        };
   }
