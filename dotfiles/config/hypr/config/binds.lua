@@ -39,12 +39,12 @@ Bind({ Mod, "B" }, hl.dsp.exec_cmd(Browser))
 Bind({ Mod, "C" }, hl.dsp.exec_cmd(Discord))
 
 -- TUI
-Bind({ Mod, "V" }, hl.dsp.exec_cmd("pkill clipse || ghostty --class=term.float --title='Clipboard' -e clipse"))
 
 -- Shell
 Bind({ Mod, "Q" }, hl.dsp.exec_cmd("qs ipc call controlcenter toggle"))
 Bind({ Mod, "Grave" }, hl.dsp.exec_cmd("qs ipc call gamemode toggle"))
 Bind({ Mod, "SHIFT", "P" }, hl.dsp.exec_cmd("qs ipc call powermenu toggle"))
+Bind({ Mod, "V" }, hl.dsp.exec_cmd("qs ipc call clipboard toggle"))
 
 -- Rofi
 Bind({ Mod, "Space" }, hl.dsp.exec_cmd("pkill rofi || rofi -show drun -theme " .. RofiThemes .. "launcher.rasi"))

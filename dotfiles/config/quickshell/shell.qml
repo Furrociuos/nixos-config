@@ -7,8 +7,9 @@ import "Components/Bar"
 import "Components/Workspaces"
 import "Components/Frame" as Frame
 import "Components/OSD" as OSD
-import "Menus/GameMode" as GameMode
-import "Menus/PowerMenu" as PowerMenu
+import "Components/GameMode" as GameMode
+import "Components/PowerMenu" as PowerMenu
+import "Components/Clipboard" as Clipboard
 
 ShellRoot {
     id: shellRoot
@@ -52,6 +53,13 @@ ShellRoot {
     }
 
     PowerMenu.Main {
+        backgroundColor: matugen.surface
+        containerColor: matugen.surfaceVariant
+        accentColor: matugen.primary
+        fontColor: matugen.foregroundPrimary
+    }
+
+    Clipboard.Main {
         backgroundColor: matugen.surface
         containerColor: matugen.surfaceVariant
         accentColor: matugen.primary

@@ -5,9 +5,6 @@ hl.env("EDITOR", "nvim")
 hl.env("DISCORD_PIPES", "1")
 hl.env("DEFAULT_TARGET_DIR", "/home/furrociuos/Pictures/Screenshots")
 
-hl.env("__GL_SHADER_DISK_CACHE_SIZE", "10000000000")
-hl.env("__GL_SHADER_DISK_CACHE_SKIP_CLEANUP", "1")
-
 hl.env("WAYLANDDRV_PRIMARY_MONITOR", "HDMI-A-2")
 
 -- hl.env("LIBVA_DRIVER_NAME", "nvidia")

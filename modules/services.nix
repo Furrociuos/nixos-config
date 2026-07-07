@@ -19,10 +19,4 @@
 
   services.hypridle.enable = true;
   services.mako.enable = true;
-
-  services.arrpc = {
-      enable = true;
-      package = pkgs.arrpc;
-      systemdTarget = "graphical-session.target";
-    };
 }

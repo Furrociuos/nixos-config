@@ -27,8 +27,14 @@
       "networkmanager"
       "wheel"
       "adbusers"
+      "monitorize-input"
     ];
   };
+
+  environment.variables = {
+      __GL_SHADER_DISK_CACHE_SIZE = 10000000000;
+      __GL_SHADER_DISK_CACHE_SKIP_CLEANUP = 1;
+    };
 
   environment.sessionVariables = {
       QT_QPA_PLATFORMTHEME = "qt6ct";

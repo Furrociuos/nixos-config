@@ -14,5 +14,5 @@ require("config.input")
 require("config.cursor")
 require("config.autostart")
 
-require("load")
+pcall(require, "load")
 require("plugins")

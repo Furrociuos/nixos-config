@@ -1,7 +1,6 @@
 import QtQuick
 import "../../Elements"
 
-
 Rectangle {
     id: root
 
@@ -11,7 +10,6 @@ Rectangle {
     required property string icon
     required property string buttonText
     required property string buttonMap
-    required property bool isFocused
 
     color: focus ? focusedColor : buttonColor
     width: 135

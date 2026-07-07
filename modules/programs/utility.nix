@@ -16,6 +16,8 @@
       gnirehtet
       brightnessctl
       playerctl
+      cliphist
+      wl-clipboard
       inputs.boilr-custom.packages.${pkgs.stdenv.hostPlatform.system}.boilr
     ];
   }

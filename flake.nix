@@ -4,6 +4,7 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     qylock.url = "github:Darkkal44/qylock";
+    monitorize.url = "github:vinnavannewton/ProjectMonitorize";
 
     home-manager = {
       url = "github:nix-community/home-manager";

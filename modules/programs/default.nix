@@ -10,5 +10,6 @@
     ./fonts.nix
     ./tui.nix
     ./utility.nix
+    ./desktop.nix
     ];
   }
