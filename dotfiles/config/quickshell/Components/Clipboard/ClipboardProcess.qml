@@ -1,8 +1,10 @@
 import QtQuick
 import QtQuick.Controls
+import Quickshell
 import Quickshell.Io
 
 Item {
+    id: root
 
     required property TextField clipboardTextField
     required property ListView itemsList
@@ -43,6 +45,11 @@ Item {
 
     function copyEntry(id) {
         notificationsDecodeProc.command = ["sh", "-c", "cliphist decode " + id + " | wl-copy"];
+        notificationsDecodeProc.running = true;
+    }
+
+    function clearClipboard() {
+        notificationsDecodeProc.command = ["sh", "-c", "cliphist wipe"];
         notificationsDecodeProc.running = true;
     }
 }

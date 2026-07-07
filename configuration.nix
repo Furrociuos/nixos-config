@@ -47,9 +47,6 @@
 
   environment.systemPackages = with pkgs; [
     vim
-    git
-    cargo
-    ffmpeg
     appimage-run
     lxqt.lxqt-policykit
     android-tools

@@ -4,7 +4,6 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
-import "../../Services"
 
 PanelWindow {
     id: root
@@ -39,6 +38,7 @@ PanelWindow {
             clipboard.updateItems();
             root.visible = !root.visible;
             listView.currentIndex = 0;
+            mainColumn.focusIndex = 0;
         }
     }
 
@@ -66,7 +66,7 @@ PanelWindow {
         Column {
             id: mainColumn
             anchors.centerIn: parent
-            width: 400
+            width: 600
             spacing: 20
 
             property int focusIndex: 0
@@ -90,6 +90,7 @@ PanelWindow {
                     } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Space) {
                         root.visible = false;
                         clipboard.copyEntry(listView.model[listView.currentIndex].id);
+                        searchField.text = "";
                         event.accepted = true;
                     } else if (event.key === Qt.Key_Escape || event.key === Qt.Key_Q) {
                         root.visible = false;
@@ -99,35 +100,44 @@ PanelWindow {
             }
 
             Rectangle {
-                color: "transparent"
-                width: searchField.width
-                height: searchField.height
+                id: searchBar
+                color: root.containerColor
+                radius: 20
+                border.color: root.accentColor
+                width: mainColumn.width
+                height: searchField.height + 10
                 anchors.horizontalCenter: parent.horizontalCenter
                 TextField {
                     id: searchField
                     placeholderText: "Search..."
                     placeholderTextColor: root.accentColor
                     color: "white"
-                    font.pixelSize: 16
+                    font.pixelSize: 20
                     anchors.centerIn: parent
-                    width: mainColumn.width - 20
+                    width: searchBar.width - 35
                     height: font.pixelSize + 10
                     focus: mainColumn.focusIndex === 1
                     background: Rectangle {
-                        id: searchBar
-                        color: root.containerColor
-                        radius: 20
-                        border.color: root.accentColor
-                        width: parent.width + 15
-                        anchors.centerIn: parent
+                        color: "transparent"
                     }
-                    onTextChanged: clipboard.updateFoundItems()
+                    onTextChanged: {
+                        if (!searchField.text.includes(":")) {
+                            clipboard.updateFoundItems();
+                        }
+                    }
 
                     Keys.onPressed: event => {
                         if (event.key === Qt.Key_Escape || event.key === Qt.Key_Return) {
                             if (searchField.focus) {
-                                mainColumn.focusIndex = 0;
-                                event.accepted = true;
+                                if (event.key === Qt.Key_Return && searchField.text === ":clear") {
+                                    clipboard.clearClipboard();
+                                    searchField.text = "";
+                                    root.visible = false;
+                                    event.accepted = true;
+                                } else {
+                                    mainColumn.focusIndex = 0;
+                                    event.accepted = true;
+                                }
                             }
                         }
                     }
@@ -164,7 +174,7 @@ PanelWindow {
                             required property int index
                             required property var modelData
                             width: parent.width
-                            height: itemText.height + 10
+                            height: itemText.height + 20
                             color: root.containerColor
                             radius: 20
 
@@ -184,7 +194,7 @@ PanelWindow {
                                 font.pixelSize: 16
                                 wrapMode: Text.Wrap
                                 color: "white"
-                                width: parent.width - 20
+                                width: parent.width - 35
                             }
 
                             MouseArea {
