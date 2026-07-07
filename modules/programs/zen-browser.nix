@@ -15,7 +15,9 @@
     ];
 
     profiles.default = {
-      sine.enable = true;
+      sine = {
+        enable = true;
+      };
       settings = {
         browser = {
           download.panel.shown = false;

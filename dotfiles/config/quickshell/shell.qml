@@ -42,7 +42,7 @@ ShellRoot {
         inactiveAccentColor: matugen.primaryContainer
     }
 
-    GameMode.Panel {
+    GameMode.Main {
         backgroundColor: matugen.surface
         containerColor: matugen.surfaceVariant
         accentColor: matugen.primary

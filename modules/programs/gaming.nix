@@ -9,6 +9,7 @@
     gamemode
     umu-launcher
     eden
+    prismlauncher
     inputs.vk-layer-flimes.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
 

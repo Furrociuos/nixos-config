@@ -19,6 +19,7 @@
     ./modules/others.nix
     ./modules/gtk.nix
     ./modules/qt.nix
+    ./modules/hyprland-plugins.nix
   ];
 
 }

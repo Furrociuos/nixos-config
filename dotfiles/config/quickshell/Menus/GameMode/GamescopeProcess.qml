@@ -10,6 +10,7 @@ Item {
     Process {
         id: gamescopeProcess
         running: false
+        command: ["env", "STEAM_MULTIPLE_XWAYLANDS=1", "gamescope", "-f", "-w", 1920, "-h", 1080, "-r", "120", "-e", "--mangoapp", "--force-grab-cursor", "--backend", "wayland", "--xwayland-count", "2", "--", "env", "SteamDeck=0", "steam", "-steamdeck", "-steamos3"]
 
         stdout: SplitParser {
             onRead: data => root.log += data + "\n"
@@ -20,8 +21,7 @@ Item {
         }
     }
 
-    function startGamescope(width: string, height: string) {
-        gamescopeProcess.command = ["env", "STEAM_MULTIPLE_XWAYLANDS=1", "gamescope", "-f", "-w", width, "-h", height, "-r", "120", "-e", "--mangoapp", "--force-grab-cursor", "--backend", "wayland", "--xwayland-count", "2", "--", "env", "SteamDeck=0", "steam", "-steamdeck", "-steamos3"];
+    function startGamescope() {
         gamescopeProcess.running = true;
     }
 

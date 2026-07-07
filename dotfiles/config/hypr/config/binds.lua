@@ -87,6 +87,8 @@ Bind({ Mod, "Z" }, hl.dsp.workspace.toggle_special("spotify"))
 
 Bind({ Mod, "D" }, hl.dsp.workspace.toggle_special("download"))
 
+Bind({ Mod, "ALT", "C" }, hl.dsp.workspace.toggle_special("discord"))
+
 -- Screenshot
 Bind({ "Print" }, hl.dsp.exec_cmd("grimblast copysave area -n -f"))
 Bind({ Mod, "Print" }, hl.dsp.exec_cmd("grimblast copysave active -n -f"))

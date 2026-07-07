@@ -3,7 +3,6 @@
 {
     home.packages = with pkgs; [
       kdePackages.qt6ct
-      qt6Packages.qtstyleplugin-kvantum
     ];
 
       qt = {

@@ -14,4 +14,5 @@ require("config.input")
 require("config.cursor")
 require("config.autostart")
 
+require("load")
 require("plugins")
