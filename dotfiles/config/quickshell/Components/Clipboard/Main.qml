@@ -14,23 +14,14 @@ PanelWindow {
     required property color accentColor
     required property color fontColor
 
-    anchors {
-        top: true
-        left: true
-        right: true
-        bottom: true
-    }
-
     visible: false
     color: "transparent"
 
+    implicitWidth: mainColumn.width + 40
+    implicitHeight: mainColumn.height + 40
+
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.keyboardFocus: root.visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-
-    MouseArea {
-        anchors.fill: parent
-        onClicked: root.visible = false
-    }
 
     IpcHandler {
         target: "clipboard"
@@ -52,16 +43,8 @@ PanelWindow {
         id: mainContainer
         color: root.backgroundColor
         radius: 20
-        anchors.centerIn: parent
+        anchors.fill: parent
         border.color: root.accentColor
-
-        width: mainColumn.width + 40
-        height: mainColumn.height + 40
-
-        MouseArea {
-            anchors.fill: parent
-            onClicked: {}
-        }
 
         Column {
             id: mainColumn
@@ -200,10 +183,6 @@ PanelWindow {
                             MouseArea {
                                 id: itemMouseArea
                                 anchors.fill: parent
-                                hoverEnabled: true
-                                onEntered: {
-                                    listView.currentIndex = parent.index;
-                                }
                                 onClicked: {
                                     listView.currentIndex = parent.index;
                                     root.visible = false;

@@ -1,7 +1,7 @@
 Terminal = "kitty"
 FileManager = "nautilus -w"
 Browser = "zen-beta"
-Discord = "vesktop"
+Discord = "discord"
 GameLauncher = "pkill fuzzel || ~/dotfiles/bin/gaming.sh"
 
 RofiThemes = "~/.config/rofi/themes/"

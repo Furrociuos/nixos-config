@@ -4,15 +4,11 @@ end
 
 rule({ match = { class = "Spotify" }, focus_on_activate = false, workspace = "special:spotify silent" })
 rule({ match = { class = "term.float" }, float = true, stay_focused = true })
-rule({ match = { class = "vesktop" }, focus_on_activate = true, monitor = "eDP-1" })
+rule({ match = { class = "discord" }, focus_on_activate = true, monitor = "eDP-1" })
 rule({ match = { xwayland = true }, no_blur = true })
 rule({ match = { float = true }, animation = "popin 80%" })
 rule({ match = { class = "org.kde.kdeconnect.daemon" }, float = true })
-rule({
-	match = { class = "Uget-gtk" },
-	workspace = "special:download",
-	focus_on_activate = true,
-})
+rule({ match = { class = "Uget-gtk" }, workspace = "special:download", focus_on_activate = true })
 rule({ match = { title = "Authentication Required" }, float = true })
 
 rule({
@@ -42,6 +38,7 @@ rule({
 		class = "resolve",
 		title = "resolve",
 	},
+
 	border_size = 0,
 	no_blur = true,
 })
@@ -52,6 +49,7 @@ rule({
 		class = "org.kde.kdenlive",
 		title = "Kdenlive",
 	},
+
 	float = true,
 })
 
@@ -60,14 +58,17 @@ rule({
 	match = {
 		class = "^(gamescope)$",
 	},
+
 	tag = "+game",
 })
 
 rule({
 	name = "tag (game)",
 	match = { tag = "game" },
-	workspace = "emptynm",
+
+	workspace = "+0",
 	monitor = "HDMI-A-2",
+	focus_on_activate = true,
 	fullscreen = true,
 	content = "game",
 	immediate = true,

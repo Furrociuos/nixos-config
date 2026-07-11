@@ -9,5 +9,9 @@
     "org/gnome/desktop/wm/preferences" = {
       button-layout = "";
     };
+
+    "com/github/stunkymonkey/nautilus-open-any-terminal" = {
+      terminal = "kitty";
+    };
   };
 }

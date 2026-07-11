@@ -66,6 +66,6 @@ region:
   command: slurp -f '%o@%x,%y,%w,%h'
 
 # hide the token restore checkbox and use the default value instead
-hide_token_restore: false
+hide_token_restore: true
 # enable debug logs by default
 debug: false

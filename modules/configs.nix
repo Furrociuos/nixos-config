@@ -25,6 +25,7 @@
         yazi = "yazi";
         rofi = "rofi";
         zed = "zed";
+        swaync = "swaync";
       };
   in
 
@@ -33,4 +34,6 @@
       source = create_symlink "${dotfiles}/${subpath}";
       recursive = true;
       }) configs;
+
+    home.file.".config/gamemode.ini".source = create_symlink "${dotfiles}/gamemode.ini";
   }

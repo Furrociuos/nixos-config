@@ -3,9 +3,12 @@
 {
   home.packages = with pkgs; [
     mpv
-    vesktop
     gpu-screen-recorder-gtk
     udiskie
+    (discord.override {
+        withOpenASAR = true;
+        withVencord = true;
+      })
   ];
 
 }

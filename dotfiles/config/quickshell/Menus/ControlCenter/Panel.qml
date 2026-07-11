@@ -17,34 +17,30 @@ PanelWindow {
     property bool isBar: false
 
     anchors {
-        top: true
-        right: true
-        left: true
-        bottom: true
+        top: root.isBar ? true : false
+        right: root.isBar ? true : false
     }
 
     visible: isVisible
     color: "transparent"
 
+    width: mainColumn.width + 40
+    height: mainColumn.height + 40
+
     function barToggle() {
-        isVisible = !isVisible;
         isBar = true;
+        isVisible = !isVisible;
         mainColumn.currentColumnIndex = 0;
         mainColumn.currentRowIndex = 0;
     }
 
     WlrLayershell.keyboardFocus: isVisible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
-    MouseArea {
-        anchors.fill: parent
-        onClicked: root.barToggle()
-    }
-
     IpcHandler {
         target: "controlcenter"
         function toggle(): void {
-            root.isVisible = !root.isVisible;
             root.isBar = false;
+            root.isVisible = !root.isVisible;
             mainColumn.currentColumnIndex = 0;
             mainColumn.currentRowIndex = 0;
         }
@@ -58,20 +54,11 @@ PanelWindow {
         color: root.backgroundColor
         border.color: root.accentColor
         anchors {
-            top: root.isBar ? parent.top : undefined
-            right: root.isBar ? parent.right : undefined
+            fill: parent
             topMargin: root.isBar ? 10 : 0
             rightMargin: root.isBar ? 10 : 0
-            centerIn: !root.isBar ? parent : undefined
         }
-        width: mainColumn.width + 40
-        height: mainColumn.height + 40
         radius: 20
-
-        MouseArea {
-            anchors.fill: parent
-            onClicked: {}
-        }
 
         Column {
             id: mainColumn

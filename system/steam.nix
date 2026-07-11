@@ -15,6 +15,7 @@ in
     ];
 
   programs.steam.enable = true;
+  programs.gamemode.enable = true;
 
   jovian.decky-loader = {
       enable = true;

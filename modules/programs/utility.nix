@@ -8,16 +8,14 @@
       awww
       ripgrep
       grimblast
-      nautilus
-      nautilus-python
-      nautilus-open-any-terminal
-      file-roller
       gnome-disk-utility
       gnirehtet
       brightnessctl
       playerctl
       cliphist
       wl-clipboard
+      mission-center
+      ns-usbloader
       inputs.boilr-custom.packages.${pkgs.stdenv.hostPlatform.system}.boilr
     ];
   }

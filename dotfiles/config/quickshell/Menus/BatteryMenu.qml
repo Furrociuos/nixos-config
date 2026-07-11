@@ -17,20 +17,16 @@ PanelWindow {
     anchors {
         top: true
         right: true
-        bottom: true
-        left: true
     }
 
     visible: isVisible
     color: "transparent"
 
+    implicitHeight: 275
+    implicitWidth: 500
+
     function toggle() {
         isVisible = !isVisible;
-    }
-
-    MouseArea {
-        anchors.fill: parent
-        onClicked: root.toggle()
     }
 
     WlrLayershell.layer: WlrLayer.Overlay
@@ -41,18 +37,11 @@ PanelWindow {
         color: root.backgroundColor
         border.color: root.accentColor
         anchors {
-            top: parent.top
-            right: parent.right
+            fill: parent
             topMargin: 10
             rightMargin: 10
         }
-        height: 275
-        width: 500
         radius: 20
-        MouseArea {
-            anchors.fill: parent
-            onClicked: {}
-        }
 
         Column {
             anchors.horizontalCenter: parent.horizontalCenter

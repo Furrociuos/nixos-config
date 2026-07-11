@@ -10,7 +10,7 @@ Item {
     Process {
         id: gamescopeProcess
         running: false
-        command: ["env", "STEAM_MULTIPLE_XWAYLANDS=1", "DISCORD_PIPES=1", "PROTON_DISCORD_BRIDGE=1", "SteamDeck=0", "gamescope", "-f", "-w", 1920, "-h", 1080, "-r", "120", "-e", "--mangoapp", "--force-grab-cursor", "--backend", "wayland", "--xwayland-count", "2", "--", "steam", "-steamdeck", "-steamos3"]
+        command: ["env", "STEAM_MULTIPLE_XWAYLANDS=1", "GAMESCOPE_WSI=0", "gamescope", "-f", "-w", 1920, "-h", 1080, "-r", "120", "-e", "--mangoapp", "--force-grab-cursor", "--backend", "wayland", "--xwayland-count", "2", "--force-composition", "--", "env", "DISCORD_PIPES=1", "PROTON_DISCORD_BRIDGE=1", "SteamDeck=0", "steam", "-steamdeck", "-steamos3"]
 
         stdout: SplitParser {
             onRead: data => root.log += data + "\n"

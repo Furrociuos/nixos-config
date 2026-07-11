@@ -28,12 +28,16 @@
       "wheel"
       "adbusers"
       "monitorize-input"
+      "input"
+      "gamemode"
     ];
   };
 
   environment.variables = {
       __GL_SHADER_DISK_CACHE_SIZE = 10000000000;
       __GL_SHADER_DISK_CACHE_SKIP_CLEANUP = 1;
+      TERMINAL = "kitty";
+      TERM = "kitty";
     };
 
   environment.sessionVariables = {
@@ -43,16 +47,22 @@
   environment.pathsToLink = [
     "/share/applications"
     "/share/xdg-desktop-portal"
+    "/share/nautilus-python/extensions"
+    "/share/glib-2.0/schemas"
+    "/run/user/1000"
   ];
 
   environment.systemPackages = with pkgs; [
     vim
-    appimage-run
     lxqt.lxqt-policykit
     android-tools
     gearlever
     _7zz
+    discord-rpc
   ];
+  
+  programs.appimage.enable = true;
+  programs.appimage.binfmt = true;
 
   system.stateVersion = "26.05";
 

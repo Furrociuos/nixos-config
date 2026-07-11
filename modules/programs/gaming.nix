@@ -6,7 +6,6 @@
     protonplus
     heroic
     steam-rom-manager
-    gamemode
     umu-launcher
     eden
     prismlauncher

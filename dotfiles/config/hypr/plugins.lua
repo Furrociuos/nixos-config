@@ -1,3 +1,5 @@
 require("plugins.dynamic-cursors")
 require("plugins.hyprbars")
 require("plugins.split-monitor-workspaces-config")
+require("plugins.gloview")
+require("plugins.scrolloverview")

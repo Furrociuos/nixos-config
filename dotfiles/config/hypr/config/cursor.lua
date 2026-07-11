@@ -6,6 +6,6 @@ hl.config({
 		sync_gsettings_theme = true,
 		inactive_timeout = 5,
 		no_hardware_cursors = 1,
-		use_cpu_buffer = 2,
+		use_cpu_buffer = 0,
 	},
 })

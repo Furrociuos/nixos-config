@@ -11,47 +11,34 @@ PanelWindow {
     required property color accentColor
     required property color fontColor
 
-    Commands { id: commands }
-
-    anchors {
-        top: true
-        right: true
-        bottom: true
-        left: true
+    Commands {
+        id: commands
     }
 
     visible: false
     color: "transparent"
 
+    implicitWidth: mainRow.width + 40
+    implicitHeight: 200
+
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.exclusiveZone: 0
     WlrLayershell.keyboardFocus: root.visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
-    MouseArea {
-        anchors.fill: parent
-        onClicked: root.visible = false
+    IpcHandler {
+        target: "powermenu"
+        function toggle(): void {
+            root.visible = !root.visible;
+            mainRow.index = 5;
+        }
     }
-
-   IpcHandler {
-       target: "powermenu"
-       function toggle(): void {
-           root.visible = !root.visible;
-           mainRow.index = 5;
-       }
-   }
 
     Rectangle {
         id: mainContainer
         color: root.backgroundColor
         border.color: root.accentColor
-        anchors.centerIn: parent
-        width: mainRow.width + 40
-        height: 200
+        anchors.fill: parent
         radius: 20
-        MouseArea {
-            anchors.fill: parent
-            onClicked: {}
-        }
 
         Row {
             id: mainRow

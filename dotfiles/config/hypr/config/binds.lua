@@ -37,8 +37,7 @@ Bind({ Mod, "Return" }, hl.dsp.exec_cmd(Terminal))
 Bind({ Mod, "E" }, hl.dsp.exec_cmd(FileManager))
 Bind({ Mod, "B" }, hl.dsp.exec_cmd(Browser))
 Bind({ Mod, "C" }, hl.dsp.exec_cmd(Discord))
-
--- TUI
+Bind({ Mod, "Space" }, hl.dsp.exec_cmd("vicinae toggle"))
 
 -- Shell
 Bind({ Mod, "Q" }, hl.dsp.exec_cmd("qs ipc call controlcenter toggle"))
@@ -47,7 +46,6 @@ Bind({ Mod, "SHIFT", "P" }, hl.dsp.exec_cmd("qs ipc call powermenu toggle"))
 Bind({ Mod, "V" }, hl.dsp.exec_cmd("qs ipc call clipboard toggle"))
 
 -- Rofi
-Bind({ Mod, "Space" }, hl.dsp.exec_cmd("pkill rofi || rofi -show drun -theme " .. RofiThemes .. "launcher.rasi"))
 
 -- Window
 Bind({ Mod, "W" }, function()
@@ -67,8 +65,8 @@ Bind({ Mod, "i" }, hl.dsp.focus({ workspace = "m-1" }, { repeating = true }))
 Bind({ Mod, "SHIFT", "u" }, hl.dsp.window.move({ workspace = "m+1" }))
 Bind({ Mod, "SHIFT", "i" }, hl.dsp.window.move({ workspace = "m-1" }))
 
-Bind({ Mod, "mouse_up" }, hl.dsp.focus({ workspace = "m-1" }))
-Bind({ Mod, "mouse_down" }, hl.dsp.focus({ workspace = "m+1" }))
+Bind({ Mod, "mouse_up" }, hl.dsp.focus({ workspace = "m+1" }))
+Bind({ Mod, "mouse_down" }, hl.dsp.focus({ workspace = "m-1" }))
 
 -- Special Workspace
 Bind({ Mod, "S" }, hl.dsp.workspace.toggle_special("stash"))
@@ -83,11 +81,23 @@ Bind({ Mod, "SHIFT", "S" }, function()
 	end
 end)
 
+Bind({ Mod, "ALT", "C" }, hl.dsp.workspace.toggle_special("discord"))
+Bind({ Mod, "SHIFT", "C" }, function()
+	local w = hl.get_active_window()
+	if w ~= nil and w.workspace.name == "special:discord" and w.class == "discord" then
+		hl.notification.create({ text = "Window Unstashed", timeout = 2000, icon = 1, color = primary })
+		hl.dispatch(hl.dsp.window.move({ workspace = "+0" }))
+	else
+		if w ~= nil and w.class == "discord" then
+			hl.notification.create({ text = "Window Stashed", timeout = 2000, icon = 1, color = primary })
+			hl.dispatch(hl.dsp.window.move({ workspace = "special:discord" }))
+		end
+	end
+end)
+
 Bind({ Mod, "Z" }, hl.dsp.workspace.toggle_special("spotify"))
 
 Bind({ Mod, "D" }, hl.dsp.workspace.toggle_special("download"))
-
-Bind({ Mod, "ALT", "C" }, hl.dsp.workspace.toggle_special("discord"))
 
 -- Screenshot
 Bind({ "Print" }, hl.dsp.exec_cmd("grimblast copysave area -n -f"))

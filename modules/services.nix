@@ -18,5 +18,4 @@
   };
 
   services.hypridle.enable = true;
-  services.mako.enable = true;
 }

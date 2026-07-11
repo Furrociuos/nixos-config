@@ -11,5 +11,6 @@
     ./tui.nix
     ./utility.nix
     ./desktop.nix
+    ./nautilus.nix
     ];
   }

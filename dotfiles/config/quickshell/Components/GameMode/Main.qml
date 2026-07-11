@@ -17,14 +17,14 @@ PanelWindow {
     property bool isVisible: false
 
     anchors {
-        top: true
-        left: true
-        right: true
         bottom: true
     }
 
     visible: isVisible
     color: "transparent"
+
+    implicitHeight: mainColumn.height + 40
+    implicitWidth: 500
 
     GamescopeProcess {
         id: gamescope
@@ -40,13 +40,8 @@ PanelWindow {
             root.toggleVisibility();
         }
         function startGamescope() {
-            gamescope.startGamescope("1920", "1080");
+            gamescope.startGamescope();
         }
-    }
-
-    MouseArea {
-        anchors.fill: parent
-        onClicked: root.toggleVisibility()
     }
 
     WlrLayershell.layer: WlrLayer.Overlay
@@ -57,17 +52,10 @@ PanelWindow {
         color: root.backgroundColor
         border.color: root.accentColor
         anchors {
-            bottom: parent.bottom
-            horizontalCenter: parent.horizontalCenter
+            fill: parent
             bottomMargin: 10
         }
-        height: mainColumn.height + 40
-        width: 500
         radius: 20
-        MouseArea {
-            anchors.fill: parent
-            onClicked: {}
-        }
 
         Column {
             id: mainColumn
