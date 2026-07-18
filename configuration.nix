@@ -18,6 +18,7 @@
     ./system/networking.nix
     ./system/hyprland.nix
     ./system/distrobox.nix
+    ./system/virtualisation.nix
   ];
 
   users.users."furrociuos" = {
@@ -30,14 +31,14 @@
       "monitorize-input"
       "input"
       "gamemode"
+      "user-with-access-to-virtualbox"
     ];
   };
 
   environment.variables = {
       __GL_SHADER_DISK_CACHE_SIZE = 10000000000;
       __GL_SHADER_DISK_CACHE_SKIP_CLEANUP = 1;
-      TERMINAL = "kitty";
-      TERM = "kitty";
+      MESA_SHADER_CACHE_MAX_SIZE = "10G";
     };
 
   environment.sessionVariables = {

@@ -1,47 +1,61 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import "../Elements"
-import "../Services"
+import "../../../../Elements"
+import "../../../../Services"
 
 PanelWindow {
     id: root
+    exclusionMode: ExclusionMode.Ignore
 
     required property color backgroundColor
     required property color containerColor
     required property color accentColor
     required property color fontColor
     required property color errorColor
-    property bool isVisible: false
 
     anchors {
         top: true
         right: true
+        left: true
+        bottom: true
     }
 
-    visible: isVisible
+    visible: false
     color: "transparent"
 
-    implicitHeight: 275
-    implicitWidth: 500
-
     function toggle() {
-        isVisible = !isVisible;
+        visible = !visible;
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        onClicked: root.visible = false
     }
 
     WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.exclusiveZone: 0
+    WlrLayershell.namespace: "shell:battery"
 
     Rectangle {
         id: mainContainer
         color: root.backgroundColor
         border.color: root.accentColor
+
+        height: 275
+        width: 500
+
         anchors {
-            fill: parent
-            topMargin: 10
-            rightMargin: 10
+            top: parent.top
+            right: parent.right
+            topMargin: 50
+            rightMargin: 25
         }
         radius: 20
+
+        MouseArea {
+            anchors.fill: parent
+            onClicked: {}
+        }
 
         Column {
             anchors.horizontalCenter: parent.horizontalCenter

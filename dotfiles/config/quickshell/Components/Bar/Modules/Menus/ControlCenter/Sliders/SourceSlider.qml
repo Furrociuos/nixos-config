@@ -1,7 +1,8 @@
 import QtQuick
 import QtQuick.Controls
-import "../../Services"
-import "../../Elements"
+import "../../../../../../Services"
+import "../../../../../../Elements"
+import ".."
 
 Rectangle {
     id: root
@@ -22,15 +23,17 @@ Rectangle {
     }
 
     Keys.onPressed: event => {
-        if (event.key === Qt.Key_Space || event.key === Qt.Key_Enter) {
+        if (event.key === Qt.Key_Space || event.key === Qt.Key_Return) {
             slider.focus = true;
             event.accepted = true;
         } else if (event.key === Qt.Key_Escape || event.key === Qt.Key_Q) {
-            event.accepted = !slider.focus ? false : true;
-            slider.focus = false;
-            focusChanged();
+            if (slider.focus) {
+                slider.focus = false;
+                focusChanged();
+                event.accepted = true;
+            }
         } else if (event.key === Qt.Key_M) {
-            Audio.mute("output");
+            Audio.mute("input");
             event.accepted = true;
         }
     }
@@ -41,7 +44,7 @@ Rectangle {
 
         Icon {
             id: icon
-            icon: Audio.outputIsMuted ? "volume_off" : Audio.volumePercent >= 50 ? "volume_up" : Audio.volumePercent >= 25 ? "volume_down" : "volume_mute"
+            icon: Audio.inputIsMuted ? "mic_off" : "mic"
             size: 24
             iconColor: root.accentColor
             anchors.verticalCenter: parent.verticalCenter
@@ -62,7 +65,7 @@ Rectangle {
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                 onClicked: {
                     if (mouse.button === Qt.RightButton) {
-                        tui.openPanel("wiremix -T playback output configuration");
+                        tui.openPanel("wiremix -T recording input configuration -v recording");
                         root.closePanel();
                     } else {
                         Audio.mute("output");
@@ -73,7 +76,7 @@ Rectangle {
 
         Slider {
             id: slider
-            value: Audio.volumePercent
+            value: Audio.inputVolumePercent
             from: 0
             to: 100
             anchors.verticalCenter: parent.verticalCenter
@@ -86,25 +89,25 @@ Rectangle {
                 if (event.key === Qt.Key_J || event.key === Qt.Key_K) {
                     event.accepted = false;
                 } else if (event.key === Qt.Key_H) {
-                    Audio.decreaseVolume(slider.stepSize);
+                    Audio.decreaseInputVolume(slider.stepSize);
                     event.accepted = true;
                 } else if (event.key === Qt.Key_L) {
-                    Audio.increaseVolume(slider.stepSize);
+                    Audio.increaseInputVolume(slider.stepSize);
                     event.accepted = true;
-                } else if (event.key === Qt.Key_Space || event.key === Qt.Key_Return) {
-                    tui.openPanel("wiremix -T playback output configuration");
+                } else if (event.key === Qt.Key_Space || event.key === Qt.Key_Enter) {
+                    tui.openPanel("wiremix -T recording input configuration -v recording");
                     root.closePanel();
                     event.accepted = true;
                 }
             }
 
             onMoved: {
-                Audio.setVolume(slider.value, "output");
+                Audio.setVolume(slider.value, "input");
             }
 
             background: Rectangle {
                 color: root.inactiveAccentColor
-                implicitWidth: root.sliderWidth - 20 - percentText.width - icon.width
+                implicitWidth: root.sliderWidth - 20 - percentText.width - icon.size
                 implicitHeight: 5
                 radius: 20
 
@@ -146,9 +149,10 @@ Rectangle {
 
         Text {
             id: percentText
-            text: Audio.volumePercent + "%"
+            text: Audio.inputVolumePercent + "%"
             font.pixelSize: 14
             font.weight: Font.Bold
+            width: font.pixelSize * 3
             color: root.accentColor
             anchors.verticalCenter: parent.verticalCenter
         }

@@ -1,5 +1,5 @@
 import QtQuick
-import "../../../Menus/ControlCenter" as ControlCenter
+import "./Menus/ControlCenter" as ControlCenter
 import "../../../Services"
 import "../../../Elements"
 
@@ -19,7 +19,7 @@ ModuleBackground {
         cursorShape: Qt.PointingHandCursor
     }
 
-    ControlCenter.Panel {
+    ControlCenter.Main {
         id: controlCenterPanel
         backgroundColor: matugen.surface
         containerColor: matugen.surfaceVariant
@@ -33,10 +33,10 @@ ModuleBackground {
         id: row
         anchors.centerIn: parent
         height: 28
-        spacing: 6
+        spacing: 8
 
         Icon {
-            icon: "local_cafe"
+            icon: "coffee"
             size: 20
             iconColor: root.accentColor
             visible: IdleService.idleInhibitorEnabled

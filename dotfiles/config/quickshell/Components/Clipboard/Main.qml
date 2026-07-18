@@ -14,14 +14,20 @@ PanelWindow {
     required property color accentColor
     required property color fontColor
 
+    anchors {
+        top: true
+        left: true
+        right: true
+        bottom: true
+    }
+
     visible: false
     color: "transparent"
 
-    implicitWidth: mainColumn.width + 40
-    implicitHeight: mainColumn.height + 40
-
-    WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.keyboardFocus: root.visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+    MouseArea {
+        anchors.fill: parent
+        onClicked: root.visible = false
+    }
 
     IpcHandler {
         target: "clipboard"
@@ -39,12 +45,25 @@ PanelWindow {
         itemsList: listView
     }
 
+    WlrLayershell.layer: WlrLayer.Overlay
+    WlrLayershell.namespace: "shell:clipboard"
+    WlrLayershell.keyboardFocus: root.visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+
     Rectangle {
         id: mainContainer
         color: root.backgroundColor
-        radius: 20
-        anchors.fill: parent
         border.color: root.accentColor
+        anchors.centerIn: parent
+
+        width: mainColumn.width + 40
+        height: mainColumn.height + 40
+
+        radius: 20
+
+        MouseArea {
+            anchors.fill: parent
+            onClicked: {}
+        }
 
         Column {
             id: mainColumn

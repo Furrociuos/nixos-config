@@ -3,6 +3,7 @@
 {
     home.packages = with pkgs; [
       neovim
+      jetbrains.idea
       nil
       nixd
       nixpkgs-fmt
@@ -12,7 +13,6 @@
       stylua
       gcc
       nodejs
-      qt6.qtdeclarative
     ];
 
       programs.zed-editor = {

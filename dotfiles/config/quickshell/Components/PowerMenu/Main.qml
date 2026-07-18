@@ -5,11 +5,19 @@ import Quickshell.Io
 
 PanelWindow {
     id: root
+    exclusiveZone: 0
 
     required property color backgroundColor
     required property color containerColor
     required property color accentColor
     required property color fontColor
+
+    anchors {
+        top: true
+        left: true
+        right: true
+        bottom: true
+    }
 
     Commands {
         id: commands
@@ -18,18 +26,19 @@ PanelWindow {
     visible: false
     color: "transparent"
 
-    implicitWidth: mainRow.width + 40
-    implicitHeight: 200
+    MouseArea {
+        anchors.fill: parent
+        onClicked: root.visible = false
+    }
 
     WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.exclusiveZone: 0
     WlrLayershell.keyboardFocus: root.visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
     IpcHandler {
         target: "powermenu"
         function toggle(): void {
             root.visible = !root.visible;
-            mainRow.index = 5;
+            mainRow.index = -1;
         }
     }
 
@@ -37,8 +46,17 @@ PanelWindow {
         id: mainContainer
         color: root.backgroundColor
         border.color: root.accentColor
-        anchors.fill: parent
+        anchors.centerIn: parent
+
+        implicitWidth: mainRow.width + 40
+        implicitHeight: 200
+
         radius: 20
+
+        MouseArea {
+            anchors.fill: parent
+            onClicked: {}
+        }
 
         Row {
             id: mainRow
@@ -46,7 +64,7 @@ PanelWindow {
             spacing: 20
             focus: root.visible
 
-            property int index: 5
+            property int index
 
             Keys.onPressed: event => {
                 if (event.key === Qt.Key_P) {

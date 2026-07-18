@@ -23,13 +23,7 @@ PanelWindow {
 
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.layer: WlrLayer.Overlay
-
-    Behavior on implicitWidth {
-        NumberAnimation {
-            duration: 50
-            easing.type: Easing.InOutCubic
-        }
-    }
+    WlrLayershell.namespace: "shell:osd"
 
     IpcHandler {
         target: "volume"

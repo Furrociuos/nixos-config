@@ -54,7 +54,6 @@ ModuleBackground {
         }
 
         Text {
-            id: separator
             anchors.verticalCenter: parent.verticalCenter
             text: "•"
             font.pixelSize: 16
@@ -87,27 +86,24 @@ ModuleBackground {
         }
 
         Text {
-            id: separator2
             anchors.verticalCenter: parent.verticalCenter
             text: "•"
             font.pixelSize: 16
             font.family: root.font
             color: root.fontColor
-            visible: notifications.count > 0 || notifications.dnd || notifications.inhibited
         }
 
         Row {
             id: notifications
             spacing: 5
             anchors.verticalCenter: parent.verticalCenter
-            visible: notifications.count > 0 || notifications.dnd || notifications.inhibited
 
             property int count: SwayNC.count
             property bool dnd: SwayNC.dnd
             property bool inhibited: SwayNC.inhibited
 
             Icon {
-                icon: notifications.dnd ? "do_not_disturb_on" : notifications.inhibited ? "notifications_paused" : notifications.count > 0 ? "notifications_unread" : ""
+                icon: notifications.dnd ? "do_not_disturb_on" : notifications.inhibited ? "notifications_paused" : notifications.count > 0 ? "notifications_unread" : "notifications"
                 iconColor: "white"
                 size: 22
             }

@@ -1,7 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
-import "../../Services"
-import "../../Elements"
+import "../../../../../../Services"
+import "../../../../../../Elements"
+import ".."
 
 Rectangle {
     id: root

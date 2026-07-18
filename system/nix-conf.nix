@@ -21,7 +21,10 @@
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
     qt6.qtdeclarative
-    quickshell
+    openjdk
+    libGL
+    libglvnd
+    vulkan-loader
   ];
 
 }

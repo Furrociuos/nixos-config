@@ -8,6 +8,7 @@
       glib
       gsettings-desktop-schemas
       file-roller
+      (python3.withPackages (ps: with ps; [ pycairo pygobject3 ]))
       inputs.nautilus-my-computer.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
 

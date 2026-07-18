@@ -41,15 +41,12 @@ Singleton {
     }
 
     readonly property string signalIcon: {
-        if (!enabled)
-            return "android_wifi_3_bar_off";
-        if (signalStrength >= 0.6)
-            return "wifi";
-        if (signalStrength >= 0.2)
-            return "wifi_2_bar";
-        if (signalStrength > 0)
-            return "wifi_1_bar";
-        return "android_wifi_3_bar_question";
+        if (!enabled) return "android_wifi_3_bar_off";
+        if (networkName === "") return "android_wifi_3_bar_question";
+        if (signalStrength >= 0.6) return "android_wifi_3_bar";
+        if (signalStrength >= 0.2) return "wifi_2_bar";
+        if (signalStrength > 0) return "wifi_1_bar";
+        if (signalStrength === 0) return "android_wifi_3_bar_alert"
     }
 
     function toggle() {

@@ -14,48 +14,59 @@ PanelWindow {
     required property color inactiveAccentColor
     required property color fontColor
     required property color errorColor
-    property bool isVisible: false
 
     anchors {
+        top: true
+        right: true
         bottom: true
+        left: true
     }
 
-    visible: isVisible
+    visible: false
     color: "transparent"
-
-    implicitHeight: mainColumn.height + 40
-    implicitWidth: 500
 
     GamescopeProcess {
         id: gamescope
     }
 
-    function toggleVisibility() {
-        isVisible = !isVisible;
-    }
-
     IpcHandler {
         target: "gamemode"
         function toggle() {
-            root.toggleVisibility();
+            root.visible = !root.visible;
         }
         function startGamescope() {
             gamescope.startGamescope();
         }
     }
 
+    MouseArea {
+        anchors.fill: parent
+        onClicked: root.visible = false
+    }
+
     WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.keyboardFocus: isVisible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+    WlrLayershell.namespace: "shell:gamepanel"
+    WlrLayershell.keyboardFocus: visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
     Rectangle {
         id: mainContainer
         color: root.backgroundColor
         border.color: root.accentColor
+
+        height: mainColumn.height + 40
+        width: 500
+
         anchors {
-            fill: parent
+            bottom: parent.bottom
+            horizontalCenter: parent.horizontalCenter
             bottomMargin: 10
         }
         radius: 20
+
+        MouseArea {
+            anchors.fill: parent
+            onClicked: {}
+        }
 
         Column {
             id: mainColumn
@@ -76,7 +87,7 @@ PanelWindow {
                     currentIndex = (currentIndex + 1 + totalItems) % totalItems;
                     event.accepted = true;
                 } else if (event.key === Qt.Key_Escape || event.key === Qt.Key_Q) {
-                    root.isVisible = false;
+                    root.visible = false;
                     event.accepted = true;
                 }
             }
@@ -88,7 +99,7 @@ PanelWindow {
                 inactiveAccentColor: root.inactiveAccentColor
                 fontColor: root.fontColor
                 buttonWidth: mainColumn.width
-                onClosePanel: root.isVisible = false
+                onClosePanel: root.visible = false
                 focus: mainColumn.currentIndex == 0 ? true : false
                 gamescopeProcess: gamescope
             }
@@ -100,7 +111,6 @@ PanelWindow {
                 inactiveAccentColor: root.inactiveAccentColor
                 fontColor: root.fontColor
                 buttonWidth: mainColumn.width
-                onClosePanel: root.isVisible = false
                 focus: mainColumn.currentIndex == 1 ? true : false
             }
 

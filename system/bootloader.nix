@@ -10,6 +10,7 @@
     kernelParams = [
       "intel_pstate=disable"
       "quiet"
+      "clearcpuid=umip"
     ];
 
     plymouth = {

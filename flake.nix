@@ -7,6 +7,7 @@
     qylock.url = "github:Darkkal44/qylock";
     monitorize.url = "github:vinnavannewton/ProjectMonitorize";
     nautilus-my-computer.url = "github:yannmasoch/nautilus-my-computer?dir=packaging/nix";
+    davinci-flake.url = "git+https://git.voidarc.co.uk/voidarc/nixos.davinci.git";
 
     home-manager = {
       url = "github:nix-community/home-manager";

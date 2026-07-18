@@ -11,10 +11,10 @@ in
   environment.systemPackages = [
     steamos-session-select
     pkgs.vulkan-tools
-    pkgs.gamescope_git
     ];
 
   programs.steam.enable = true;
+  programs.gamescope.enable = true;
   programs.gamemode.enable = true;
 
   jovian.decky-loader = {

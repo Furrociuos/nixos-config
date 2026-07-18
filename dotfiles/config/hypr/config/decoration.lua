@@ -23,9 +23,33 @@ hl.layer_rule({
 })
 
 hl.layer_rule({
-	name = "mako",
-	match = { namespace = "notifications" },
+	name = "swaync",
+	match = { namespace = "swaync-notification-window||swaync-control-center" },
 	blur = true,
 	ignore_alpha = 0,
-	animation = "slide",
+	animation = "slide top",
+})
+
+hl.layer_rule({
+	name = "bar-panels",
+	match = { namespace = "shell:controlcenterbar||shell:battery" },
+	animation = "slide top",
+})
+
+hl.layer_rule({
+	name = "bottom",
+	match = { namespace = "shell:gamepanel" },
+	animation = "slide bottom",
+})
+
+hl.layer_rule({
+	name = "shell-osd",
+	match = { namespace = "shell:osd" },
+	animation = "fade",
+})
+
+hl.layer_rule({
+	name = "grimblast",
+	match = { namespace = "hyprpicker||selection" },
+	animation = "fade",
 })

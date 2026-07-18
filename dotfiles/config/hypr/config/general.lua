@@ -33,6 +33,7 @@ hl.config({
 		background_color = surface,
 		focus_on_activate = false,
 		initial_workspace_tracking = 0,
+		middle_click_paste = false,
 		vrr = 0,
 	},
 })

@@ -47,7 +47,7 @@ Rectangle {
             if (root.gamescopeProcess.isRunning) {
                 root.gamescopeProcess.shutdownSteam();
             } else {
-                root.gamescopeProcess.startGamescope("1920", "1080");
+                root.gamescopeProcess.startGamescope();
             }
             root.closePanel();
             event.accepted = true;

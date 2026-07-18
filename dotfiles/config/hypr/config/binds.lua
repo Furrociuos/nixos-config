@@ -45,8 +45,6 @@ Bind({ Mod, "Grave" }, hl.dsp.exec_cmd("qs ipc call gamemode toggle"))
 Bind({ Mod, "SHIFT", "P" }, hl.dsp.exec_cmd("qs ipc call powermenu toggle"))
 Bind({ Mod, "V" }, hl.dsp.exec_cmd("qs ipc call clipboard toggle"))
 
--- Rofi
-
 -- Window
 Bind({ Mod, "W" }, function()
 	Close()
@@ -57,6 +55,11 @@ Bind({ Mod, "SHIFT", "F" }, hl.dsp.window.fullscreen({ "fullscreen", "toggle" })
 Bind({ Mod, "mouse:272" }, hl.dsp.window.drag(), { mouse = true })
 Bind({ Mod, "mouse:273" }, hl.dsp.window.resize(), { mouse = true })
 Bind({ Mod, "Control_L" }, hl.dsp.window.resize(), { mouse = true })
+
+Bind({ Mod, "SHIFT", "H" }, hl.dsp.window.move({ direction = "left" }))
+Bind({ Mod, "SHIFT", "J" }, hl.dsp.window.move({ direction = "down" }))
+Bind({ Mod, "SHIFT", "K" }, hl.dsp.window.move({ direction = "up" }))
+Bind({ Mod, "SHIFT", "L" }, hl.dsp.window.move({ direction = "right" }))
 
 -- Workspace
 Bind({ Mod, "u" }, hl.dsp.focus({ workspace = "m+1" }, { repeating = true }))

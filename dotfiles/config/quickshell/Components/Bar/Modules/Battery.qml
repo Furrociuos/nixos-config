@@ -1,7 +1,7 @@
 import QtQuick
 import "../../../Elements"
 import "../../../Services"
-import "../../../Menus"
+import "./Menus"
 
 ModuleBackground {
     id: root

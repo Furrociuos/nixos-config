@@ -1,7 +1,8 @@
 import QtQuick
 import QtQuick.Controls
-import "../../Services"
-import "../../Elements"
+import "../../../../../../Services"
+import "../../../../../../Elements"
+import ".."
 
 Rectangle {
     id: root
@@ -22,13 +23,15 @@ Rectangle {
     }
 
     Keys.onPressed: event => {
-        if (event.key === Qt.Key_Space) {
+        if (event.key === Qt.Key_Space || event.key === Qt.Key_Return) {
             slider.focus = true;
             event.accepted = true;
         } else if (event.key === Qt.Key_Escape || event.key === Qt.Key_Q) {
-            event.accepted = !slider.focus ? false : true;
-            slider.focus = false;
-            focusChanged();
+            if (slider.focus) {
+                slider.focus = false;
+                focusChanged();
+                event.accepted = true;
+            }
         }
     }
 
@@ -38,7 +41,7 @@ Rectangle {
 
         Icon {
             id: icon
-            icon: IdleService.idleInhibitorEnabled ? "local_cafe" : BrightnessService.brightnessPercent <= 100 ? "brightness_6" : BrightnessService.brightnessPercent <= 80 ? "brightness_5" : BrightnessService.brightnessPercent <= 60 ? "brightness_4" : BrightnessService.brightnessPercent <= 40 ? "brightness_3" : BrightnessService.brightnessPercent <= 20 ? "brightness_2" : "brightness_1"
+            icon: IdleService.idleInhibitorEnabled ? "coffee" : BrightnessService.brightnessPercent <= 100 ? "brightness_6" : BrightnessService.brightnessPercent <= 80 ? "brightness_5" : BrightnessService.brightnessPercent <= 60 ? "brightness_4" : BrightnessService.brightnessPercent <= 40 ? "brightness_3" : BrightnessService.brightnessPercent <= 20 ? "brightness_2" : "brightness_1"
             size: 24
             iconColor: root.accentColor
             anchors.verticalCenter: parent.verticalCenter
@@ -139,6 +142,7 @@ Rectangle {
             font.pixelSize: 14
             font.weight: Font.Bold
             color: root.accentColor
+            width: font.pixelSize * 3
             anchors.verticalCenter: parent.verticalCenter
         }
     }

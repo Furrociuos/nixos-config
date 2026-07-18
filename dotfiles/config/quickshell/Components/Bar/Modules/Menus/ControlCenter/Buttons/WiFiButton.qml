@@ -1,7 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
-import "../../Services"
-import "../../Elements"
+import "../../../../../../Services"
+import "../../../../../../Elements"
+import ".."
 
 Rectangle {
     id: root
@@ -78,14 +79,25 @@ Rectangle {
             }
         }
 
-        Text {
-            text: Network.isWired ? "Wired" : Network.networkName == "" ? "Disconnected" : root.isEnabled ? Network.networkName : "Disabled"
-            font.pixelSize: 16
-            font.weight: Font.Bold
-            color: "white"
-            Layout.maximumWidth: parent.width - 50
-            elide: Text.ElideRight
-            clip: true
+        Column {
+            spacing: 2
+
+            Text {
+                text: "Network"
+                font.pixelSize: 14
+                font.weight: Font.Bold
+                color: "white"
+            }
+
+            Text {
+                text: Network.isWired ? "Wired" : Network.networkName == "" ? "Disconnected" : root.isEnabled ? Network.networkName : "Disabled"
+                font.pixelSize: 11
+                color: "white"
+                Layout.maximumWidth: parent.width - 50
+                elide: Text.ElideRight
+                clip: true
+            }
+
         }
     }
 }

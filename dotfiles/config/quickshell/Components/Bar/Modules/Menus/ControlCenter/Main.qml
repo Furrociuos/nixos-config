@@ -2,9 +2,12 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Io
+import "./Buttons"
+import "./Sliders"
 
 PanelWindow {
     id: root
+    exclusionMode: ExclusionMode.Ignore
 
     required property color backgroundColor
     required property color containerColor
@@ -13,62 +16,77 @@ PanelWindow {
     required property color fontColor
     required property color errorColor
 
-    property bool isVisible: false
     property bool isBar: false
 
     anchors {
-        top: root.isBar ? true : false
-        right: root.isBar ? true : false
+        top: true
+        right: true
+        bottom: true
+        left: true
     }
 
-    visible: isVisible
+    visible: false
     color: "transparent"
-
-    width: mainColumn.width + 40
-    height: mainColumn.height + 40
 
     function barToggle() {
         isBar = true;
-        isVisible = !isVisible;
+        root.visible = !root.visible;
+        mainColumn.forceActiveFocus();
         mainColumn.currentColumnIndex = 0;
-        mainColumn.currentRowIndex = 0;
+        mainColumn.currentRowIndex = -1;
     }
-
-    WlrLayershell.keyboardFocus: isVisible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
     IpcHandler {
         target: "controlcenter"
         function toggle(): void {
             root.isBar = false;
-            root.isVisible = !root.isVisible;
+            root.visible = !root.visible;
+            mainColumn.forceActiveFocus();
             mainColumn.currentColumnIndex = 0;
-            mainColumn.currentRowIndex = 0;
+            mainColumn.currentRowIndex = -1;
         }
     }
 
+    MouseArea {
+        anchors.fill: parent
+        onClicked: root.visible = false
+    }
+
     WlrLayershell.layer: WlrLayer.Overlay
-    exclusiveZone: 0
+    WlrLayershell.namespace: isBar ? "shell:controlcenterbar" : "shell:controlcenter"
+    WlrLayershell.keyboardFocus: root.visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
     Rectangle {
         id: mainContainer
         color: root.backgroundColor
         border.color: root.accentColor
+
+        width: mainColumn.width + 40
+        height: mainColumn.height + 40
+
         anchors {
-            fill: parent
-            topMargin: root.isBar ? 10 : 0
-            rightMargin: root.isBar ? 10 : 0
+            top: root.isBar ? parent.top : undefined
+            right: root.isBar ? parent.right : undefined
+            centerIn: !root.isBar ? parent : undefined
+            topMargin: root.isBar ? 50 : 0
+            rightMargin: root.isBar ? 25 : 0
         }
         radius: 20
+
+        MouseArea {
+            anchors.fill: parent
+            onClicked: {}
+        }
 
         Column {
             id: mainColumn
 
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.verticalCenter: parent.verticalCenter
-            width: 400
+            width: 450
             spacing: 20
 
-            property int currentRowIndex: 0
+            property int currentRowIndex: -1
             property int currentColumnIndex: 0
             property int columnItemCount: mainColumn.children.length
             property int rowItemCount: 2
@@ -87,7 +105,7 @@ PanelWindow {
                     currentColumnIndex = (currentColumnIndex + 1 + rowItemCount) % rowItemCount;
                     event.accepted = true;
                 } else if (event.key === Qt.Key_Escape || event.key === Qt.Key_Q) {
-                    root.isVisible = false;
+                    root.visible = false;
                     event.accepted = true;
                 }
             }
@@ -117,9 +135,9 @@ PanelWindow {
                     accentColor: root.accentColor
                     inactiveAccentColor: root.inactiveAccentColor
                     sliderWidth: (mainColumn.width / 2) - (parent.spacing / 2)
-                    onClosePanel: root.isVisible = false
+                    onClosePanel: root.visible = false
                     onFocusChanged: {
-                        mainColumn.focus = true;
+                        mainColumn.forceActiveFocus();
                         mainColumn.currentRowIndex = 0;
                         mainColumn.currentColumnIndex = 0;
                         mainColumn.currentRowIndex = 1;
@@ -133,9 +151,9 @@ PanelWindow {
                     accentColor: root.accentColor
                     inactiveAccentColor: root.inactiveAccentColor
                     sliderWidth: (mainColumn.width / 2) - (parent.spacing / 2)
-                    onClosePanel: root.isVisible = false
+                    onClosePanel: root.visible = false
                     onFocusChanged: {
-                        mainColumn.focus = true;
+                        mainColumn.forceActiveFocus();
                         mainColumn.currentRowIndex = 0;
                         mainColumn.currentColumnIndex = 0;
                         mainColumn.currentRowIndex = 1;
@@ -156,7 +174,7 @@ PanelWindow {
                     inactiveAccentColor: root.inactiveAccentColor
                     fontColor: root.fontColor
                     buttonWidth: (mainColumn.width / 2) - (parent.spacing / 2)
-                    onClosePanel: root.isVisible = false
+                    onClosePanel: root.visible = false
                     focus: mainColumn.currentRowIndex == 2 && mainColumn.currentColumnIndex == 0 ? true : false
                 }
                 BluetoothButton {
@@ -166,7 +184,7 @@ PanelWindow {
                     inactiveAccentColor: root.inactiveAccentColor
                     fontColor: root.fontColor
                     buttonWidth: (mainColumn.width / 2) - (parent.spacing / 2)
-                    onClosePanel: root.isVisible = false
+                    onClosePanel: root.visible = false
                     focus: mainColumn.currentRowIndex == 2 && mainColumn.currentColumnIndex == 1 ? true : false
                 }
             }

@@ -32,7 +32,6 @@ Row {
         from: 0
         to: 100
         anchors.verticalCenter: parent.verticalCenter
-        visible: !Audio.outputIsMuted
 
         background: Rectangle {
             color: root.inactiveAccentColor
@@ -47,7 +46,7 @@ Row {
                 radius: 20
             }
         }
-        
+
         handle: Item {
             x: slider.leftPadding + slider.visualPosition * (slider.availableWidth - width)
             y: slider.topPadding + slider.availableHeight / 2 - height / 2
@@ -64,8 +63,8 @@ Row {
         text: Audio.volumePercent + "%"
         font.pixelSize: 18
         font.weight: Font.Bold
+        width: font.pixelSize * 3
         color: root.accentColor
         anchors.verticalCenter: parent.verticalCenter
-        visible: !Audio.outputIsMuted
     }
 }
