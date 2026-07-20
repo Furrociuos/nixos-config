@@ -16,6 +16,7 @@
       wl-clipboard
       mission-center
       ns-usbloader
+      steam-rom-manager
       inputs.boilr-custom.packages.${pkgs.stdenv.hostPlatform.system}.boilr
     ];
   }

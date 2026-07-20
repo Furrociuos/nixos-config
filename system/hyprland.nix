@@ -3,7 +3,6 @@
 {
   imports = [
     inputs.hypr-kdeconnect-fix.nixosModules.default
-    inputs.monitorize.nixosModules.default
   ];
 
   programs.hyprland = {
@@ -11,7 +10,6 @@
     withUWSM = true;
   };
 
-  programs.monitorize.enable = true;
   services.hypr-kdeconnect-fix.enable = true;
 
   networking.firewall = {

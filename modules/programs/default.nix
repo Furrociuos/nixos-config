@@ -12,5 +12,6 @@
     ./utility.nix
     ./desktop.nix
     ./nautilus.nix
+    ./productivity.nix
     ];
   }

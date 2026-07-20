@@ -4,8 +4,6 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     hyprland.url = "github:hyprwm/Hyprland/a0136d8c04687bb36eb8a28eb9d1ff92aea99704";
-    qylock.url = "github:Darkkal44/qylock";
-    monitorize.url = "github:vinnavannewton/ProjectMonitorize";
     nautilus-my-computer.url = "github:yannmasoch/nautilus-my-computer?dir=packaging/nix";
     davinci-flake.url = "git+https://git.voidarc.co.uk/voidarc/nixos.davinci.git";
 

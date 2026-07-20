@@ -61,6 +61,7 @@ Rectangle {
         spacing: 10
 
         Rectangle {
+            id: icon
             implicitWidth: 32
             implicitHeight: 32
             radius: 20
@@ -81,6 +82,8 @@ Rectangle {
 
         Column {
             spacing: 2
+            anchors.left: icon.right
+            anchors.leftMargin: 10
 
             Text {
                 text: "Network"

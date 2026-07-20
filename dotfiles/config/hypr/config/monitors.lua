@@ -1,6 +1,6 @@
 hl.monitor({
 	output = "eDP-1",
-	mode = "preferred",
+	mode = "1920x1080@120",
 	position = "0x0",
 	scale = "1",
 })
@@ -15,7 +15,7 @@ hl.monitor({
 
 hl.monitor({
 	output = "desc:Acer Technologies EG220Q 04300D383LAJ",
-	mode = "preferred",
+	mode = "1920x1080@120",
 	position = "auto-left",
 	vrr = 1,
 	scale = "1",
