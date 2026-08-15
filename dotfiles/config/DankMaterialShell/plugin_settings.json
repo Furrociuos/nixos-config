@@ -1,0 +1,38 @@
+{
+  "bongoCat": {
+    "enabled": true,
+    "catYOffset": 3,
+    "catSizePercent": 115,
+    "catColorMode": "classic",
+    "soundEnabled": false,
+    "showMetrics": false
+  },
+  "dankBatteryAlerts": {
+    "enabled": true
+  },
+  "dankKDEConnect": {
+    "enabled": true,
+    "selectedDeviceId": "7ef05741_406d_4ba6_bdcb_148735f3c61d"
+  },
+  "usbManager": {
+    "enabled": true
+  },
+  "displaySettings": {
+    "enabled": true
+  },
+  "emojiLauncher": {
+    "enabled": true
+  },
+  "webSearch": {
+    "enabled": true,
+    "searchEngines": [],
+    "disabledEngines": []
+  },
+  "calculator": {
+    "enabled": true,
+    "trigger": "="
+  },
+  "quickCapture": {
+    "enabled": true
+  }
+}

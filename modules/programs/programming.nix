@@ -2,20 +2,22 @@
 
 {
     home.packages = with pkgs; [
+# IDEs
       neovim
       jetbrains.idea
+      zed-editor
+      git
+      github-cli
+
+# LANGUAGES
+      lua-language-server
       nil
       nixd
       nixpkgs-fmt
-      git
-      github-cli
-      lua-language-server
       stylua
-      gcc
-      nodejs
+      qt6.qtdeclarative
+      jdk25
+      jdt-language-server
+      ant
     ];
-
-      programs.zed-editor = {
-          enable = true;
-        };
   }

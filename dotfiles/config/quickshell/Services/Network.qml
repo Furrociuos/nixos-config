@@ -41,6 +41,7 @@ Singleton {
     }
 
     readonly property string signalIcon: {
+        if (isWired) return "cable";
         if (!enabled) return "android_wifi_3_bar_off";
         if (networkName === "") return "android_wifi_3_bar_question";
         if (signalStrength >= 0.6) return "android_wifi_3_bar";

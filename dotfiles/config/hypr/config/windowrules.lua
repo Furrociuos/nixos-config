@@ -12,7 +12,6 @@ rule({ match = { class = "Uget-gtk" }, workspace = "special:download", focus_on_
 rule({ match = { title = "Authentication Required" }, float = true })
 
 rule({
-	name = "suppress-maximize-events",
 	match = { class = ".*" },
 
 	suppress_event = "maximize",
@@ -54,9 +53,31 @@ rule({
 })
 
 rule({
+	name = "proton wayland",
+	match = { xdg_tag = "proton-game" },
+	tag = "+game",
+})
+
+rule({
+	name = "launcher",
+	match = { class = "^(com.grantshipley.Klay.Devel)$" },
+	workspace = "special:launcher",
+	fullscreen = false,
+	tile = true,
+	suppress_event = "fullscreen",
+})
+
+rule({
+	name = "minecraft",
+	match = { class = "^(.*Minecraft.*|RLCraft)$" },
+	fullscreen = true,
+	tag = "+game",
+})
+
+rule({
 	name = "rule (games)",
 	match = {
-		class = "^(gamescope)$",
+		class = "^(gamescope|steam_app_.*)$",
 	},
 
 	tag = "+game",
@@ -66,11 +87,11 @@ rule({
 	name = "tag (game)",
 	match = { tag = "game" },
 
-	workspace = "+0",
+	workspace = "+0 silent",
 	monitor = "HDMI-A-2",
-	focus_on_activate = true,
-	fullscreen = true,
+
+	sync_fullscreen = true,
 	content = "game",
 	immediate = true,
-	idle_inhibit = "focus",
+	allows_input = true,
 })

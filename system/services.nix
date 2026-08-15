@@ -1,10 +1,10 @@
-{ pkgs, ... }:
+{ pkgs, inputs, lib, ... }:
 
 {
+
   services.upower.enable = true;
   services.udisks2.enable = true;
   services.gvfs.enable = true;
-  services.flatpak.enable = true;
   services.gnome.gnome-keyring.enable = true;
 
   services.avahi = {
@@ -23,8 +23,15 @@
 
   services.ipp-usb.enable = true;
 
+  hardware.sane.enable = true;
+
   xdg.portal = {
     enable = true;
+    wlr.enable = true;
+    wlr.settings.screencast = {
+        chooser_type = "dmenu";
+        chooser_cmd = "${lib.getExe pkgs.fuzzel} --dmenu";
+      };
     config.common.default = "*";
     extraPortals = with pkgs; [
       xdg-desktop-portal-gtk

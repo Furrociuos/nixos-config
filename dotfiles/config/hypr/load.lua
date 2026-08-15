@@ -1,1 +1,0 @@
-/nix/store/3nkjcnxgs4x2pig5x41y7kr5rdj34n61-home-manager-files/nixos-config/dotfiles/config/hypr/load.lua

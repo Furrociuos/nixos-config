@@ -1,12 +1,12 @@
-@define-color surface #17132a;
-@define-color surfaceVariant #1f1a38;
+@define-color surface #121318;
+@define-color surfaceVariant #45464f;
 
-@define-color onSurfaceVariant #b0afb6;
+@define-color onSurfaceVariant #c6c6d0;
 
-@define-color primary #7d67e4;
-@define-color secondary #ae5cd6;
-@define-color onSecondary #1b1825;
-@define-color outline #656175;
+@define-color primary #b6c4ff;
+@define-color secondary #c2c5dd;
+@define-color onSecondary #2b3042;
+@define-color outline #90909a;
 
 * {
   all: unset;

@@ -3,9 +3,9 @@
 {
     home.packages = with pkgs; [
       vicinae
+      inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
       quickshell
       hyprlock
-      swaynotificationcenter
       inputs.hyprland-preview-share-picker.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
   }

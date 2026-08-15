@@ -2,7 +2,7 @@ require("config.global")
 package.path = package.path .. ";./?.lua;./?/init.lua"
 local smw = require("plugins.split-monitor-workspaces")
 
-local workspaces = 5
+local workspaces = 9
 
 smw.setup({
 	workspace_count = workspaces,

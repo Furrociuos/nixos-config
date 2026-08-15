@@ -2,7 +2,7 @@
 
 {
   home.packages = with pkgs; [
-    inputs.davinci-flake.packages.${system}.default
+    inputs.dvr-patched.packages.${pkgs.stdenv.hostPlatform.system}.default
     kdePackages.kdenlive
   ];
 

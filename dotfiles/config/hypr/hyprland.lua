@@ -16,3 +16,6 @@ require("config.autostart")
 
 pcall(require, "load")
 require("plugins")
+
+-- For Noctalia Color templates
+require("noctalia").apply_theme()

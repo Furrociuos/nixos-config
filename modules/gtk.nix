@@ -5,7 +5,7 @@
     enable = true;
     package = pkgs.bibata-cursors;
     name = "Bibata-Modern-Classic";
-    size = 16;
+    size = 24;
   };
 
   gtk = {
@@ -19,6 +19,12 @@
       package = pkgs.papirus-icon-theme;
       name = "Papirus";
     };
+
+    cursorTheme = {
+        package = pkgs.bibata-cursors;
+        name = "Bibata-Modern-Classic";
+        size = 24;
+      };
 
     font = {
       name = "Fira-Sans";

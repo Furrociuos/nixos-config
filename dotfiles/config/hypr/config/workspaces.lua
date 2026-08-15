@@ -36,9 +36,10 @@ hl.workspace_rule({
 })
 
 hl.workspace_rule({
-	workspace = "special:game",
+	workspace = "special:launcher",
 	layout = "monocle",
-	on_created_empty = "~/.config/hypr/scripts/gamemode.sh",
+	gaps_out = 50,
+	on_created_empty = "flatpak run com.grantshipley.Klay.Devel",
 })
 
 -- Workspace Window Rules

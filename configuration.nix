@@ -2,23 +2,14 @@
 
 {
   imports = [
-    # Include the results of the hardware scan.
+    ./system/desktop
+    ./system/components
+    ./system/programs
+
     ./system/hardware-configuration.nix
     ./system/services.nix
-    ./system/shell.nix
-    ./system/graphics.nix
-    ./system/steam.nix
-    ./system/bluetooth.nix
-    ./system/power-management.nix
-    ./system/bootloader.nix
-    ./system/display-manager.nix
-    ./system/security.nix
     ./system/nix-conf.nix
     ./system/locale.nix
-    ./system/networking.nix
-    ./system/hyprland.nix
-    ./system/distrobox.nix
-    ./system/virtualisation.nix
   ];
 
   users.users."furrociuos" = {
@@ -32,6 +23,8 @@
       "input"
       "gamemode"
       "user-with-access-to-virtualbox"
+      "scanner"
+      "lp"
     ];
   };
 
@@ -43,6 +36,7 @@
 
   environment.sessionVariables = {
       QT_QPA_PLATFORMTHEME = "qt6ct";
+      NAUTILUS_4_EXTENSION_DIR = "${pkgs.nautilus-python}/lib/nautilus/extensions-4";
   };
 
   environment.pathsToLink = [
@@ -57,13 +51,15 @@
     vim
     lxqt.lxqt-policykit
     android-tools
-    gearlever
     _7zz
     discord-rpc
+    game-devices-udev-rules
   ];
   
   programs.appimage.enable = true;
   programs.appimage.binfmt = true;
+
+  programs.dconf.enable = true;
 
   system.stateVersion = "26.05";
 

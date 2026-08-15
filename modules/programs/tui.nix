@@ -8,5 +8,7 @@
       yazi
       clipse
       btop
+      cowsay
+      tty-clock
     ];
   }

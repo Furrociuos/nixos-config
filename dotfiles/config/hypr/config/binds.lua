@@ -37,13 +37,17 @@ Bind({ Mod, "Return" }, hl.dsp.exec_cmd(Terminal))
 Bind({ Mod, "E" }, hl.dsp.exec_cmd(FileManager))
 Bind({ Mod, "B" }, hl.dsp.exec_cmd(Browser))
 Bind({ Mod, "C" }, hl.dsp.exec_cmd(Discord))
-Bind({ Mod, "Space" }, hl.dsp.exec_cmd("vicinae toggle"))
+--Bind({ Mod, "Space" }, hl.dsp.exec_cmd("vicinae toggle"))
 
 -- Shell
+--Bind({ Mod, "SHIFT", "P" }, hl.dsp.exec_cmd("qs ipc call powermenu toggle"))
+--Bind({ Mod, "V" }, hl.dsp.exec_cmd("qs ipc call clipboard toggle"))
+
+Bind({ Mod, "V" }, hl.dsp.exec_cmd("dms ipc call clipboard toggle"))
+Bind({ Mod, "Space" }, hl.dsp.exec_cmd("dms ipc call spotlight toggle"))
+Bind({ Mod, "SHIFT", "P" }, hl.dsp.exec_cmd("dms ipc call powermenu toggle"))
 Bind({ Mod, "Q" }, hl.dsp.exec_cmd("qs ipc call controlcenter toggle"))
-Bind({ Mod, "Grave" }, hl.dsp.exec_cmd("qs ipc call gamemode toggle"))
-Bind({ Mod, "SHIFT", "P" }, hl.dsp.exec_cmd("qs ipc call powermenu toggle"))
-Bind({ Mod, "V" }, hl.dsp.exec_cmd("qs ipc call clipboard toggle"))
+--Bind({ Mod, "Grave" }, hl.dsp.exec_cmd("qs ipc call gamemode toggle"))
 
 -- Window
 Bind({ Mod, "W" }, function()
@@ -62,14 +66,14 @@ Bind({ Mod, "SHIFT", "K" }, hl.dsp.window.move({ direction = "up" }))
 Bind({ Mod, "SHIFT", "L" }, hl.dsp.window.move({ direction = "right" }))
 
 -- Workspace
-Bind({ Mod, "u" }, hl.dsp.focus({ workspace = "m+1" }, { repeating = true }))
-Bind({ Mod, "i" }, hl.dsp.focus({ workspace = "m-1" }, { repeating = true }))
+Bind({ Mod, "u" }, hl.dsp.focus({ workspace = "m+1" }))
+Bind({ Mod, "i" }, hl.dsp.focus({ workspace = "m-1" }))
 
 Bind({ Mod, "SHIFT", "u" }, hl.dsp.window.move({ workspace = "m+1" }))
 Bind({ Mod, "SHIFT", "i" }, hl.dsp.window.move({ workspace = "m-1" }))
 
-Bind({ Mod, "mouse_up" }, hl.dsp.focus({ workspace = "m+1" }))
-Bind({ Mod, "mouse_down" }, hl.dsp.focus({ workspace = "m-1" }))
+Bind({ Mod, "mouse_up" }, hl.dsp.focus({ workspace = "m-1" }))
+Bind({ Mod, "mouse_down" }, hl.dsp.focus({ workspace = "m+1" }))
 
 -- Special Workspace
 Bind({ Mod, "S" }, hl.dsp.workspace.toggle_special("stash"))
@@ -100,7 +104,11 @@ end)
 
 Bind({ Mod, "Z" }, hl.dsp.workspace.toggle_special("spotify"))
 
+Bind({ Mod, "X" }, hl.dsp.workspace.toggle_special("gamescope"))
+
 Bind({ Mod, "D" }, hl.dsp.workspace.toggle_special("download"))
+
+Bind({ Mod, "Grave" }, hl.dsp.workspace.toggle_special("launcher"))
 
 -- Screenshot
 Bind({ "Print" }, hl.dsp.exec_cmd("grimblast copysave area -n -f"))
@@ -118,14 +126,19 @@ Bind({ "ALT", "Tab" }, hl.dsp.focus({ monitor = "+1" }))
 Bind({ "ALT", "SHIFT", "Tab" }, hl.dsp.window.move({ monitor = "+1" }))
 
 -- Volume
-Bind({ Mod, "F3" }, hl.dsp.exec_cmd("qs ipc call volume increment 5"), { repeating = true, locked = true })
-Bind({ Mod, "F2" }, hl.dsp.exec_cmd("qs ipc call volume decrement 5"), { repeating = true, locked = true })
-Bind({ Mod, "F1" }, hl.dsp.exec_cmd("qs ipc call volume mute output"))
-Bind({ Mod, "F4" }, hl.dsp.exec_cmd("qs ipc call volume mute input"))
+--Bind({ Mod, "F3" }, hl.dsp.exec_cmd("qs ipc call volume increment 5"), { repeating = true, locked = true })
+--Bind({ Mod, "F2" }, hl.dsp.exec_cmd("qs ipc call volume decrement 5"), { repeating = true, locked = true })
+--Bind({ Mod, "F1" }, hl.dsp.exec_cmd("qs ipc call volume mute output"))
+--Bind({ Mod, "F4" }, hl.dsp.exec_cmd("qs ipc call volume mute input"))
+
+Bind({ Mod, "F3" }, hl.dsp.exec_cmd("dms ipc call audio increment 5"), { repeating = true, locked = true })
+Bind({ Mod, "F2" }, hl.dsp.exec_cmd("dms ipc call audio decrement 5"), { repeating = true, locked = true })
+Bind({ Mod, "F1" }, hl.dsp.exec_cmd("dms ipc call audio mute"))
+Bind({ Mod, "F4" }, hl.dsp.exec_cmd("dms ipc call mic mute"))
 
 -- Brightness
-Bind({ Mod, "F6" }, hl.dsp.exec_cmd("qs ipc call brightness increment 5"), { repeating = true, locked = true })
-Bind({ Mod, "F5" }, hl.dsp.exec_cmd("qs ipc call brightness decrement 5"), { repeating = true, locked = true })
+Bind({ Mod, "F6" }, hl.dsp.exec_cmd("dms ipc call brightness increment 5 ''"), { repeating = true, locked = true })
+Bind({ Mod, "F5" }, hl.dsp.exec_cmd("dms ipc call brightness decrement 5 ''"), { repeating = true, locked = true })
 
 -- Misc
 Bind({ Mod, "ALT", "R" }, function()

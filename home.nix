@@ -12,14 +12,14 @@
 
   imports = [
     ./modules/programs
-    ./modules/services.nix
-    ./modules/dconf.nix
-    ./modules/packages.nix
-    ./modules/configs.nix
-    ./modules/others.nix
     ./modules/gtk.nix
     ./modules/qt.nix
-    ./modules/hyprland-plugins.nix
+    ./modules/dconf.nix
+    ./modules/packages.nix
+    ./modules/environment.nix
+
+  # DOTS
+    ./dotfiles/dotfiles.nix
   ];
 
 }

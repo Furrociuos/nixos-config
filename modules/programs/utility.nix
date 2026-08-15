@@ -17,6 +17,15 @@
       mission-center
       ns-usbloader
       steam-rom-manager
+      simple-scan
+      baobab
+      evtest
+      bitwarden-cli
+      jq
+      stress-ng
+      glmark2
+      gcc
+      wlr-randr
       inputs.boilr-custom.packages.${pkgs.stdenv.hostPlatform.system}.boilr
     ];
   }
