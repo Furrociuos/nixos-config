@@ -14,11 +14,14 @@
         fish = "fish";
         mpv = "mpv";
         udiskie = "udiskie";
-        xdg-desktop-portal = "xdg-desktop-portal";
         yazi = "yazi";
         zed = "zed";
         DankMaterialShell = "DankMaterialShell";
         matugen = "matugen";
+        walker = "walker";
+        mango = "mango";
+        otter-launcher = "otter-launcher";
+        umbriel = "umbriel";
       };
   in
 

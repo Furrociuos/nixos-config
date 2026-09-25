@@ -6,7 +6,6 @@
 
   programs.kdeconnect = {
     enable = true;
-    package = pkgs.valent;
   };
 
   networking.firewall = rec {

@@ -1,0 +1,10 @@
+[[scratchpad]]
+name = "ferdium"
+
+[[window_rule]]
+match.is_scratchpad = true
+
+[[window_rule]]
+match.app_id = "ferdium"
+default_scratchpad = "ferdium"
+default_floating_size_px = { width = 1200, height = 800 }

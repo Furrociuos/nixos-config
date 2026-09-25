@@ -1,8 +1,9 @@
 Terminal = "kitty"
 FileManager = "nautilus -w"
-Browser = "zen-beta"
+Browser = "glide"
 Discord = "discord"
 GameLauncher = "pkill fuzzel || ~/dotfiles/bin/gaming.sh"
+Screenshots = "$HOME/Pictures/Screenshots"
 
 RofiThemes = "~/.config/rofi/themes/"
 
@@ -25,4 +26,8 @@ function Bind(keys, action, opts)
 		end
 	end
 	hl.bind(table.concat(keys, " + "), action, o)
+end
+
+function Sleep(n)
+  os.execute("sleep " .. tonumber(n))
 end

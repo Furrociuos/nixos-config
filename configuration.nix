@@ -10,6 +10,7 @@
     ./system/services.nix
     ./system/nix-conf.nix
     ./system/locale.nix
+    ./system/qt.nix
   ];
 
   users.users."furrociuos" = {
@@ -35,7 +36,6 @@
     };
 
   environment.sessionVariables = {
-      QT_QPA_PLATFORMTHEME = "qt6ct";
       NAUTILUS_4_EXTENSION_DIR = "${pkgs.nautilus-python}/lib/nautilus/extensions-4";
   };
 
@@ -61,6 +61,9 @@
 
   programs.dconf.enable = true;
 
-  system.stateVersion = "26.05";
+  hardware.firmware = [ pkgs.sof-firmware ];
 
+  environment.etc."xdg/menus/applications.menu".source = "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
+
+  system.stateVersion = "26.05";
 }

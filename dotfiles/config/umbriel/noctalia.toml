@@ -1,0 +1,22 @@
+[colors]
+background = "#1e1f25FF"
+text_primary = "#e3e1e9FF"
+text_muted = "#c6c6d0FF"
+accent_primary = "#b6c4ffFF"
+accent_secondary = "#c2c5ddFF"
+warning = "#e3badaFF"
+error = "#ffb4abFF"
+insert_hint = "#e3bada80"
+backdrop = "#45464fFF"
+
+[colors.border]
+focused = "#b6c4ffFF"
+unfocused = "#45464fFF"
+scratchpad_focused = "#e3badaFF"
+scratchpad_unfocused = "#5b3d57FF"
+outer = "#121318FF"
+
+[colors.overview]
+background_tint = "#12131888"
+badge = "#b6c4ffFF"
+workspace_background = "#121318FF"

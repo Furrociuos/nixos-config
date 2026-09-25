@@ -1,0 +1,15 @@
+[general]
+autostart = [
+  "noctalia -d",
+  "steam -silent",
+  "sleep 1s && discord --start-minimized",
+  "uget-gtk",
+  "antimicrox --hidden",
+  "ferdium",
+  "udiskie",
+  "walker --gapplication-service",
+]                                 
+xwayland = true                  
+show_cheatsheet = false          
+focus_on_activate = false        
+honor_restored_maximize = false   

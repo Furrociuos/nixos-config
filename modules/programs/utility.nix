@@ -2,30 +2,35 @@
 
 {
     home.packages = with pkgs; [
+      kdePackages.dolphin 
+      kdePackages.ark
+      udiskie
+      pavucontrol
+      mpv
+      aria2
+      tree
+      imagemagick
+      img2pdf
+      tesseract
+      zbar
       fastfetch
       matugen
       kitty
-      awww
-      ripgrep
-      grimblast
       gnome-disk-utility
       gnirehtet
       brightnessctl
       playerctl
-      cliphist
       wl-clipboard
       mission-center
       ns-usbloader
-      steam-rom-manager
       simple-scan
       baobab
       evtest
       bitwarden-cli
       jq
-      stress-ng
-      glmark2
       gcc
+      yt-dlp
       wlr-randr
-      inputs.boilr-custom.packages.${pkgs.stdenv.hostPlatform.system}.boilr
+      wl-mirror
     ];
   }

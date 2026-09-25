@@ -17,3 +17,16 @@ output_path = '~/.config/zen/default/chrome/zenleap-themes.json'
 [templates.share-picker]
 input_path = '~/.config/matugen/templates/sharepicker.css'
 output_path = '~/.config/hyprland-preview-share-picker/style.css'
+
+[templates.walker]
+input_path = '~/.config/matugen/templates/walker.css'
+output_path = '~/.config/walker/themes/matugen/style.css'
+
+[templates.chromium]
+input_path = "~/.config/matugen/templates/chromium.json"
+output_path = "~/.cache/matugen/chromium/manifest.json"
+post_hook = 'rm ~/.cache/matugen/chromium/Cached\ Theme.pak'
+
+[templates.omakade]
+input_path = '~/.config/matugen/templates/omakade.toml'
+output_path = '~/.local/state/omarchy/current/theme/colors.toml'

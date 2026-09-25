@@ -38,8 +38,15 @@ hl.workspace_rule({
 hl.workspace_rule({
 	workspace = "special:launcher",
 	layout = "monocle",
-	gaps_out = 50,
-	on_created_empty = "flatpak run com.grantshipley.Klay.Devel",
+  decorate = false,
+	on_created_empty = "omakade --couch",
+})
+
+hl.workspace_rule({
+  workspace = "special:otter",
+  layout = "monocle",
+  gaps_out = 100,
+  on_created_empty = "kitty otter-launcher"
 })
 
 -- Workspace Window Rules
@@ -57,3 +64,23 @@ hl.window_rule({
 })
 
 -- Workspace Functions
+hl.on("window.open", function(w)
+  local a = hl.get_window(w)
+  local ws = hl.get_active_special_workspace()
+  if ws ~= nil and a ~= nil and ws.name == "special:launcher" and a.class ~= "io.github.tsouth89.Omakade" and a.tags[1] ~= "launcher*" then
+    hl.dispatch(hl.dsp.window.move({ window = "class:" .. a.class, workspace = "+0" }))
+    hl.dispatch(hl.dsp.window.tag({ tag = "+game", window = "class:" .. a.class }))
+    hl.dispatch(hl.dsp.focus({ workspace = "+0" }))
+  end
+end)
+
+hl.on("window.close", function(w)
+  local a = hl.get_window(w)
+  if a ~= nil and (a.tags[1] == "game" or a.tags[1] == "game*") then
+    hl.timer(function()
+      if hl.get_active_window() == nil or (hl.get_active_window() ~= nil and (hl.get_active_window().tags[1] ~= "game" or hl.get_active_window().tags[1] ~= "game*") and hl.get_active_window().floating ~= true) then
+        hl.dispatch(hl.dsp.focus({ workspace = "special:launcher" }))
+      end
+    end, {timeout = 750, type = "oneshot" })
+  end
+end)

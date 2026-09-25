@@ -4,8 +4,13 @@
   home.packages = with pkgs; [
     protonplus
     eden
+    vulkan-tools
+    mangohud
+    heroic
+    faugus-launcher
     prismlauncher
-    inputs.vk-layer-flimes.packages.${pkgs.stdenv.hostPlatform.system}.default
-    goverlay
+    lutris
+    antimicrox
+    inputs.omakade.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
   }

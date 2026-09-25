@@ -5,6 +5,7 @@ end
 rule({ match = { class = "Spotify" }, focus_on_activate = false, workspace = "special:spotify silent" })
 rule({ match = { class = "term.float" }, float = true, stay_focused = true })
 rule({ match = { class = "discord" }, focus_on_activate = true, monitor = "eDP-1" })
+rule({ match = { class = "io.github.tsouth89.Omakade" }, workspace = "special:launcher", suppress_event = "fullscreen" })
 rule({ match = { xwayland = true }, no_blur = true })
 rule({ match = { float = true }, animation = "popin 80%" })
 rule({ match = { class = "org.kde.kdeconnect.daemon" }, float = true })
@@ -71,27 +72,24 @@ rule({
 	name = "minecraft",
 	match = { class = "^(.*Minecraft.*|RLCraft)$" },
 	fullscreen = true,
-	tag = "+game",
+	tag = "+minecraft",
 })
 
 rule({
-	name = "rule (games)",
-	match = {
-		class = "^(gamescope|steam_app_.*)$",
-	},
-
-	tag = "+game",
+  name = "launchers",
+  match = { class = "^(steam)$"},
+  tag = "+launcher",
 })
 
 rule({
 	name = "tag (game)",
-	match = { tag = "game" },
+	match = { tag = "^(game|minecraft)$" },
 
-	workspace = "+0 silent",
 	monitor = "HDMI-A-2",
 
 	sync_fullscreen = true,
 	content = "game",
 	immediate = true,
 	allows_input = true,
+  focus_on_activate = true,
 })

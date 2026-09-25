@@ -1,7 +1,7 @@
 {
   "bongoCat": {
     "enabled": true,
-    "catYOffset": 3,
+    "catYOffset": 4,
     "catSizePercent": 115,
     "catColorMode": "classic",
     "soundEnabled": false,
@@ -21,7 +21,8 @@
     "enabled": true
   },
   "emojiLauncher": {
-    "enabled": true
+    "enabled": true,
+    "recentEmojis": "📅"
   },
   "webSearch": {
     "enabled": true,

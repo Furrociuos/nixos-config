@@ -5,19 +5,36 @@
 # REPOS
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
+    custom-packages.url = "path:/home/furrociuos/custom-packages-flake";
 
-    jovian = {
-      url = "github:Jovian-Experiments/Jovian-NixOS";
+    ilya-fedin = {
+      url = "github:ilya-fedin/nur-repository";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
 # FLAKES
     nautilus-my-computer.url = "github:yannmasoch/nautilus-my-computer?dir=packaging/nix";
-    noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    umbriel.url = "git+https://github.com/noctalia-dev/umbriel";
 
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    omakade = {
+      url = "github:Furrociuos/omakade-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    otter-launcher = {
+      url = "github:kuokuo123/otter-launcher";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    glide = {
+      url = "github:glide-browser/glide.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
     };
 
     zen-browser = {
@@ -42,15 +59,6 @@
         url = "github:aashish-thapa/wlctl";
       };
 
-    boilr-custom = {
-      url = "github:Furrociuos/BoilR";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    vk-layer-flimes = {
-      url = "github:Furrociuos/vk-layer-flimes";
-    };
-
     dvr-patched = {
       url = "git+https://git.sljusard.com/sljusard/dvr-patched-flake.git";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -59,21 +67,6 @@
 ##  HYPRLAND
     hyprland.url = "github:hyprwm/Hyprland";
 
-    hyprland-plugins = {
-      url = "github:hyprwm/hyprland-plugins";
-      inputs.hyprland.follows = "hyprland";
-    };
-    
-    hypr-dynamic-cursors = {
-      url = "github:VirtCode/hypr-dynamic-cursors";
-      inputs.hyprland.follows = "hyprland";
-    };
-
-    hyprland-scrolloverview = {
-        url = "github:yayuuu/hyprland-scroll-overview";
-        inputs.hyprland.follows = "hyprland";
-    };
-
     hyprland-preview-share-picker = {
       url = "git+https://github.com/WhySoBad/hyprland-preview-share-picker?submodules=1";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -81,7 +74,7 @@
 
 	};
 
-	outputs = { self, nixpkgs, chaotic, home-manager, jovian, ... }@ inputs: {
+	outputs = { self, nixpkgs, chaotic, home-manager, ... }@ inputs: {
 		nixosConfigurations.Cosmic-Cove = nixpkgs.lib.nixosSystem {
 			system = "x86_64-linux";
 			specialArgs = { inherit inputs; };
@@ -89,8 +82,6 @@
 				./configuration.nix
         chaotic.nixosModules.default
 				home-manager.nixosModules.home-manager
-        { nixpkgs.overlays = [ jovian.overlays.default ]; }
-        "${jovian}/modules/decky-loader.nix"
 				{
 					home-manager = {
 						useGlobalPkgs = true;

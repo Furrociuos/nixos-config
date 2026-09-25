@@ -1,1 +1,7 @@
-/nix/store/vfbkwmx1rzdvgmvqy9dxns6wq1j1lx7c-home-manager-files/nixos-config/dotfiles/config/hypr/.luarc.json
+{
+  "workspace": {
+    "library": [
+      "/run/current-system/sw/share/hypr/stubs"
+    ]
+  }
+}

@@ -15,8 +15,9 @@
     ./modules/gtk.nix
     ./modules/qt.nix
     ./modules/dconf.nix
-    ./modules/packages.nix
     ./modules/environment.nix
+    ./modules/portals.nix
+    ./modules/defaults.nix
 
   # DOTS
     ./dotfiles/dotfiles.nix

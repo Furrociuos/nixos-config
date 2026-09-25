@@ -80,7 +80,7 @@
                 "terminal.bright_foreground": "#f8f9ff",
                 "terminal.dim_foreground": "#c6c6d0",
                 "terminal.ansi.black": "#121318",
-                "terminal.ansi.bright_black": "#999ba5",
+                "terminal.ansi.bright_black": "#404249",
                 "terminal.ansi.dim_black": "#121318",
                 "terminal.ansi.red": "#ff7297",
                 "terminal.ansi.bright_red": "#ff9fb8",
@@ -205,12 +205,12 @@
                         "font_weight": null
                     },
                     "comment": {
-                        "color": "#999ba5",
+                        "color": "#404249",
                         "font_style": "italic",
                         "font_weight": null
                     },
                     "comment.doc": {
-                        "color": "#999ba5",
+                        "color": "#404249",
                         "font_style": "italic",
                         "font_weight": null
                     },
@@ -459,7 +459,7 @@
                 "terminal.bright_foreground": "#d6d7db",
                 "terminal.dim_foreground": "#45464f",
                 "terminal.ansi.black": "#121318",
-                "terminal.ansi.bright_black": "#78797c",
+                "terminal.ansi.bright_black": "#000004",
                 "terminal.ansi.dim_black": "#121318",
                 "terminal.ansi.red": "#8a374d",
                 "terminal.ansi.bright_red": "#af576e",
@@ -584,12 +584,12 @@
                         "font_weight": null
                     },
                     "comment": {
-                        "color": "#78797c",
+                        "color": "#000004",
                         "font_style": "italic",
                         "font_weight": null
                     },
                     "comment.doc": {
-                        "color": "#78797c",
+                        "color": "#000004",
                         "font_style": "italic",
                         "font_weight": null
                     },
@@ -838,7 +838,7 @@
                 "terminal.bright_foreground": "#f8f9ff",
                 "terminal.dim_foreground": "#c6c6d0",
                 "terminal.ansi.black": "#121318",
-                "terminal.ansi.bright_black": "#999ba5",
+                "terminal.ansi.bright_black": "#404249",
                 "terminal.ansi.dim_black": "#121318",
                 "terminal.ansi.red": "#ff7297",
                 "terminal.ansi.bright_red": "#ff9fb8",
@@ -963,12 +963,12 @@
                         "font_weight": null
                     },
                     "comment": {
-                        "color": "#999ba5",
+                        "color": "#404249",
                         "font_style": "italic",
                         "font_weight": null
                     },
                     "comment.doc": {
-                        "color": "#999ba5",
+                        "color": "#404249",
                         "font_style": "italic",
                         "font_weight": null
                     },
@@ -1217,7 +1217,7 @@
                 "terminal.bright_foreground": "#d6d7db",
                 "terminal.dim_foreground": "#45464f",
                 "terminal.ansi.black": "#121318",
-                "terminal.ansi.bright_black": "#78797c",
+                "terminal.ansi.bright_black": "#000004",
                 "terminal.ansi.dim_black": "#121318",
                 "terminal.ansi.red": "#8a374d",
                 "terminal.ansi.bright_red": "#af576e",
@@ -1342,12 +1342,12 @@
                         "font_weight": null
                     },
                     "comment": {
-                        "color": "#78797c",
+                        "color": "#000004",
                         "font_style": "italic",
                         "font_weight": null
                     },
                     "comment.doc": {
-                        "color": "#78797c",
+                        "color": "#000004",
                         "font_style": "italic",
                         "font_weight": null
                     },
