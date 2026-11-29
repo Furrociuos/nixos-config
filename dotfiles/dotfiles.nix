@@ -5,9 +5,6 @@
     create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
     configs = {
         nvim = "nvim";
-        hyprland-preview-share-picker = "hyprland-preview-share-picker";
-	      hypr = "hypr";
-        quickshell = "quickshell";
         fastfetch = "fastfetch";
         kitty = "kitty";
         btop = "btop";
@@ -15,13 +12,9 @@
         mpv = "mpv";
         udiskie = "udiskie";
         yazi = "yazi";
-        zed = "zed";
-        DankMaterialShell = "DankMaterialShell";
         matugen = "matugen";
-        walker = "walker";
-        mango = "mango";
-        otter-launcher = "otter-launcher";
-        umbriel = "umbriel";
+        DankMaterialShell = "DankMaterialShell";
+        hypr = "hypr";
       };
   in
 

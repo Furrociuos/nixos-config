@@ -4,8 +4,8 @@
 
 # REPOS
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
-    custom-packages.url = "path:/home/furrociuos/custom-packages-flake";
 
     ilya-fedin = {
       url = "github:ilya-fedin/nur-repository";
@@ -13,28 +13,29 @@
     };
 
 # FLAKES
-    nautilus-my-computer.url = "github:yannmasoch/nautilus-my-computer?dir=packaging/nix";
-    umbriel.url = "git+https://github.com/noctalia-dev/umbriel";
-
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    omakade = {
-      url = "github:Furrociuos/omakade-nix";
+    dms = {
+      url = "github:duxlabs-dev/dux-shell/stable";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    
+    dfiles = {
+      url = "github:duxlabs-dev/dux-files";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    otter-launcher = {
-      url = "github:kuokuo123/otter-launcher";
+    sysc-greet = {
+      url = "github:Nomadcxx/sysc-greet";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    glide = {
-      url = "github:glide-browser/glide.nix";
+    bootvine = {
+      url = "git+https://codeberg.org/wvhulle/bootvine";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
     };
 
     zen-browser = {
@@ -50,11 +51,6 @@
         inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    mangowm = {
-      url = "github:mangowm/mango";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     wlctl = {
         url = "github:aashish-thapa/wlctl";
       };
@@ -64,34 +60,50 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-##  HYPRLAND
-    hyprland.url = "github:hyprwm/Hyprland";
-
-    hyprland-preview-share-picker = {
-      url = "git+https://github.com/WhySoBad/hyprland-preview-share-picker?submodules=1";
+    gamepad-osk = {
+      url = "github:Furrociuos/gamepad-osk-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+# HYPRLAND
+    hyprland.url = "github:hyprwm/hyprland";
+
+    hyprland-plugins = {
+      url = "github:hyprwm/hyprland-plugins";
+      inputs.hyprland.follows = "hyprland";
+    };
+
+    hypr-kdeconnect-fix = {
+      url = "github:boscovn/hypr-kdeconnect-fix-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 	};
 
-	outputs = { self, nixpkgs, chaotic, home-manager, ... }@ inputs: {
-		nixosConfigurations.Cosmic-Cove = nixpkgs.lib.nixosSystem {
-			system = "x86_64-linux";
-			specialArgs = { inherit inputs; };
-			modules = [
-				./configuration.nix
+	outputs = { self, nixpkgs, nixpkgs-stable, chaotic, home-manager, ... }@ inputs:
+  let
+    system = "x86_64-linux";
+    stable = import nixpkgs-stable {
+      inherit system;
+      config.allowUnfree = true;
+    };
+  in {
+    nixosConfigurations.Cosmic-Cove = nixpkgs.lib.nixosSystem {
+      inherit system;
+      specialArgs = { inherit inputs stable; };
+      modules = [
+        ./configuration.nix
         chaotic.nixosModules.default
-				home-manager.nixosModules.home-manager
-				{
-					home-manager = {
-						useGlobalPkgs = true;
-						useUserPackages = true;
-						users.furrociuos = import ./home.nix;
-						backupFileExtension = "backup";
-						extraSpecialArgs = { inherit inputs; };
-					};
-				}
-			];
-		};
-	};
+        home-manager.nixosModules.home-manager
+        {
+          home-manager = {
+            useGlobalPkgs = true;
+            useUserPackages = true;
+            users.furrociuos = import ./home.nix;
+            backupFileExtension = "backup";
+            extraSpecialArgs = { inherit inputs stable; };
+          };
+        }
+      ];
+    };
+  };
 }

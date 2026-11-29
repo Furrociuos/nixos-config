@@ -2,14 +2,23 @@
 
 {
 
+  imports = [ inputs.gamepad-osk.nixosModules.default ];
+
+  services.accounts-daemon.enable = true;
   services.upower.enable = true;
   services.udisks2.enable = true;
   services.gvfs.enable = true;
   services.gnome.gnome-keyring.enable = true;
+  programs.seahorse.enable = true;
+
+  services.mysql = {
+  enable = true;
+  package = pkgs.mariadb;
+  };
 
   services.input-remapper = {
     enable = false;
-    enableUdevRules = true;
+    enableUdevRules = false;
   };
 
   services.avahi = {
@@ -26,19 +35,12 @@
     ];
   };
 
-    xdg.portal.wlr = {
-      enable = true;
-      settings.screencast = {
-        chooser_type = "dmenu";
-        chooser_cmd = "${lib.getExe pkgs.fuzzel} --dmenu";
-      };
-    };
-
-  services.ipp-usb.enable = true;
-
   hardware.sane.enable = true;
 
+  programs.gamepad-osk.enable = true;
+
   services.udev.extraRules = ''
-    SUBSYSTEM=="usb", ATTRS{idVendor}=="18d1", ATTRS{idProduct}=="4ee0", MODE="0666"
+    SUBSYSTEM=="usb", ATTRS{idVendor}=="057e", ATTRS{idProduct}=="3000", MODE="0666"
+    SUBSYSTEM=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="5f1e", MODE="0660", GROUP="users"
   '';
 }

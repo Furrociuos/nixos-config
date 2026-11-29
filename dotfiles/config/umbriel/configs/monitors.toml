@@ -1,7 +1,16 @@
 [output.eDP-1]
 mode = "1920x1080@165"
 position = [1920, 0]
+tearing = true
+
+[output.HDMI-A-1]
+mode = "1920x1080"
+position = [0, 0]
+tearing = true
+direct_scanout = true
 
 [output.HDMI-A-2]
 mode = "1920x1080"
 position = [0, 0]
+tearing = true
+direct_scanout = true

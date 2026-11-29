@@ -1,6 +1,6 @@
 [layout]
 mode = "scrolling"                              # scrolling, dwindle, or master
-gap = 8                                         # Logical pixels between tiles, 0-500
+gap = 15                                         # Logical pixels between tiles, 0-500
 extent_presets = [0.333, 0.5, 0.667]             # Primary and secondary extent fractions
 
 [layout.struts]
@@ -13,18 +13,16 @@ bottom = 0
 
 [layout.scrolling]
 # The strip axis is perpendicular to the output's workspace_axis.
-default_extent_fraction = 0.667                   # Initial extent for new columns, 0.1-1.0
+default_extent_fraction = 0.5                   # Initial extent for new columns, 0.1-1.0
 center_underfull_strip = true                   # Center a strip narrower than the viewport
 center_focused = "on_overflow"                        # never, always, or on_overflow
 
 [layout.dwindle]
 # preserve_split = false                        # Keep every split direction fixed after creation
-new_exits_fullscreen = false                    # Exits fullscreen when a new window is opened in the workspace
 
 [layout.master]
 position = "left"                               # left, right, or center master area
 default_width_fraction = 0.55                   # Initial master area fraction, 0.1-0.9
 new_on_top = true                               # Put new windows at the top of the stack
 new_becomes_master = false                      # New windows take the master slot
-new_exits_fullscreen = false                    # Exits fullscreen when a new window is opened in the workspace
 

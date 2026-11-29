@@ -14,7 +14,7 @@ function kitty-panel() {
     sh -c "$command"
 }
 
-menu=$(echo -e "\tNetwork\n󰂯\tBluetooth\n\tOutput\n\tInput" | walker -d -n --maxheight 250 --minwidth 300)
+menu=$(echo -e "\tNetwork\n󰂯\tBluetooth\n\tOutput\n\tInput" | dms dmenu -p quickmenu)
 
 case $menu in
   *"Network") kitty-panel wlctl ;;

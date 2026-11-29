@@ -14,125 +14,148 @@ hl.config({
 })
 
 -- Gestures
-hl.gesture({
-	fingers = 3,
-	direction = "up",
-	action = function()
-		hl.dispatch(hl.dsp.focus({ workspace = "m+1" }))
-	end,
-})
-
-hl.gesture({
-	fingers = 3,
-	direction = "down",
-	action = function()
-		hl.dispatch(hl.dsp.focus({ workspace = "m-1" }))
-	end,
-})
-
+hl.gesture({ fingers = 3, direction = "vertical", action = "workspace" })
 hl.gesture({ fingers = 3, direction = "horizontal", action = "scroll_move" })
 
 -- App Shortcuts
-Bind({ Mod, "Return" }, hl.dsp.exec_cmd(Terminal))
-Bind({ Mod, "E" }, hl.dsp.exec_cmd(FileManager))
-Bind({ Mod, "B" }, hl.dsp.exec_cmd(Browser))
-Bind({ Mod, "C" }, hl.dsp.exec_cmd(Discord))
+bind({ Mod, "Return" }, hl.dsp.exec_cmd(Terminal))
+bind({ Mod, "E" }, hl.dsp.exec_cmd(FileManager))
+bind({ Mod, "B" }, hl.dsp.exec_cmd(Browser))
+bind({ Mod, "C" }, hl.dsp.exec_cmd(Discord))
+bind({ Mod, "Grave" }, hl.dsp.exec_cmd("~/AppImages/heronite.appimage"))
 
 -- Shell
-Bind({ Mod, "V" }, hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
-Bind({ Mod, "Space" }, hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
-Bind({ Mod, "SHIFT", "P" }, hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
+bind({ Mod, "V" }, hl.dsp.exec_cmd("dms ipc call clipboard toggle"))
+bind({ Mod, "Space" }, hl.dsp.exec_cmd("dms ipc call spotlight-bar toggle"))
+bind({ Mod, "SHIFT", "P" }, hl.dsp.exec_cmd("dms ipc call powermenu toggle"))
 
 -- Dmenu
-Bind({ Mod, "Q" }, hl.dsp.exec_cmd("~/nixos-config/dotfiles/scripts/quickmenu.sh"))
+bind({ Mod, "Q" }, hl.dsp.exec_cmd("~/nixos-config/dotfiles/scripts/quickmenu.sh"))
 
 -- Window
-Bind({ Mod, "W" }, function()
-	Close()
-end)
-Bind({ Mod, "F" }, hl.dsp.window.float({ "toggle" }))
-Bind({ Mod, "SHIFT", "F" }, hl.dsp.window.fullscreen({ "fullscreen", "toggle" }))
+bind({ Mod, "W" }, hl.dsp.window.close())
+bind({ Mod, "F" }, hl.dsp.window.float({ "toggle" }))
+bind({ Mod, "SHIFT", "F" }, hl.dsp.window.fullscreen({ "fullscreen", "toggle" }))
 
-Bind({ Mod, "mouse:272" }, hl.dsp.window.drag(), { mouse = true })
-Bind({ Mod, "mouse:273" }, hl.dsp.window.resize(), { mouse = true })
-Bind({ Mod, "Control_L" }, hl.dsp.window.resize(), { mouse = true })
+bind({ Mod, "mouse:272" }, hl.dsp.window.drag(), { mouse = true })
+bind({ Mod, "mouse:273" }, hl.dsp.window.resize(), { mouse = true })
+bind({ Mod, "Control_L" }, hl.dsp.window.resize(), { mouse = true })
 
-Bind({ Mod, "SHIFT", "H" }, hl.dsp.window.move({ direction = "left" }))
-Bind({ Mod, "SHIFT", "J" }, hl.dsp.window.move({ direction = "down" }))
-Bind({ Mod, "SHIFT", "K" }, hl.dsp.window.move({ direction = "up" }))
-Bind({ Mod, "SHIFT", "L" }, hl.dsp.window.move({ direction = "right" }))
+bind({ Mod, "Shift", "mouse_up"}, layout_bind({
+  scrolling = hl.dsp.layout("focus l")
+}))
+
+bind({ Mod, "Shift", "mouse_down"}, layout_bind({
+  scrolling = hl.dsp.layout("focus r")
+}))
+
+bind({ Mod, "R" }, layout_bind({
+  scrolling = hl.dsp.layout("colresize +conf")
+}))
+
+bind({ Mod, "Shift", "R" }, layout_bind({
+  scrolling = hl.dsp.layout("colresize -conf")
+}))
+
+bind({ Mod, "L" }, layout_bind({
+  scrolling = hl.dsp.layout("focus r"),
+  dwindle = hl.dsp.focus({ direction = "right" }),
+  monocle = hl.dsp.layout("cyclenext")
+}))
+
+bind({ Mod, "H" }, layout_bind({
+  scrolling = hl.dsp.layout("focus l"),
+  dwindle = hl.dsp.focus({ direction = "left" }),
+  monocle = hl.dsp.layout("cycleprev")
+}))
+
+bind({ Mod, "K" }, layout_bind({
+  scrolling = focus_or_workspace("up", "m-1"),
+  dwindle = focus_or_workspace("up", "m-1"),
+  monocle = hl.dsp.focus({ workspace = "m-1" })
+}))
+
+bind({ Mod, "J" }, layout_bind({
+  scrolling = focus_or_workspace("down", "m+1"),
+  dwindle = focus_or_workspace("down", "m+1"),
+  monocle = hl.dsp.focus({ workspace = "m+1" })
+}))
+
+bind({ Mod, "SHIFT", "H" }, hl.dsp.window.move({ direction = "left" }))
+bind({ Mod, "SHIFT", "J" }, hl.dsp.window.move({ direction = "down" }))
+bind({ Mod, "SHIFT", "K" }, hl.dsp.window.move({ direction = "up" }))
+bind({ Mod, "SHIFT", "L" }, hl.dsp.window.move({ direction = "right" }))
 
 -- Workspace
-Bind({ Mod, "u" }, hl.dsp.focus({ workspace = "m-1" }))
-Bind({ Mod, "i" }, hl.dsp.focus({ workspace = "m+1" }))
-
-Bind({ Mod, "SHIFT", "u" }, hl.dsp.window.move({ workspace = "m-1" }))
-Bind({ Mod, "SHIFT", "i" }, hl.dsp.window.move({ workspace = "m+1" }))
-
-Bind({ Mod, "mouse_up" }, hl.dsp.focus({ workspace = "m-1" }))
-Bind({ Mod, "mouse_down" }, hl.dsp.focus({ workspace = "m+1" }))
+bind({ Mod, "mouse_up" }, hl.dsp.focus({ workspace = "m-1" }))
+bind({ Mod, "mouse_down" }, hl.dsp.focus({ workspace = "m+1" }))
 
 -- Special Workspace
-Bind({ Mod, "S" }, hl.dsp.workspace.toggle_special("stash"))
-Bind({ Mod, "SHIFT", "S" }, function()
+bind({ Mod, "S" }, hl.dsp.workspace.toggle_special())
+bind({ Mod, "SHIFT", "S" }, function()
 	local w = hl.get_active_window()
-	if w ~= nil and w.workspace.name == "special:stash" then
+	if w ~= nil and w.workspace.name == "special" then
 		hl.notification.create({ text = "Window Unstashed", timeout = 2000, icon = 1, color = primary })
 		hl.dispatch(hl.dsp.window.move({ workspace = "+0" }))
 	else
 		hl.notification.create({ text = "Window Stashed", timeout = 2000, icon = 1, color = primary })
-		hl.dispatch(hl.dsp.window.move({ workspace = "special:stash" }))
+		hl.dispatch(hl.dsp.window.move({ workspace = "special" }))
 	end
 end)
 
-Bind({ Mod, "ALT", "C" }, hl.dsp.workspace.toggle_special("discord"))
-Bind({ Mod, "SHIFT", "C" }, function()
+bind({ Mod, "ALT", "C" }, hl.dsp.workspace.toggle_special("discord"))
+bind({ Mod, "SHIFT", "C" }, function()
 	local w = hl.get_active_window()
-	if w ~= nil and w.workspace.name == "special:discord" and w.class == "discord" then
+	if w ~= nil and w.workspace.name == "special:discord" and w.class == "vesktop" then
 		hl.notification.create({ text = "Window Unstashed", timeout = 2000, icon = 1, color = primary })
 		hl.dispatch(hl.dsp.window.move({ workspace = "+0" }))
 	else
-		if w ~= nil and w.class == "discord" then
+		if w ~= nil and w.class == "vesktop" then
 			hl.notification.create({ text = "Window Stashed", timeout = 2000, icon = 1, color = primary })
 			hl.dispatch(hl.dsp.window.move({ workspace = "special:discord" }))
 		end
 	end
 end)
 
-Bind({ Mod, "Z" }, hl.dsp.workspace.toggle_special("spotify"))
+bind({ Mod, "Z" }, hl.dsp.workspace.toggle_special("ferdium"))
 
-Bind({ Mod, "D" }, hl.dsp.workspace.toggle_special("download"))
-
-Bind({ Mod, "Grave" }, hl.dsp.workspace.toggle_special("launcher"))
-
-Bind({ "Alt_R" }, hl.dsp.workspace.toggle_special("otter"))
+bind({ Mod, "D" }, hl.dsp.workspace.toggle_special("download"))
 
 -- Screenshot
-Bind({ "Print" }, hl.dsp.exec_cmd("hyprshot -m region -o " .. Screenshots))
-Bind({ Mod, "Print" }, hl.dsp.exec_cmd("hyprshot -m window -m active -o " .. Screenshots ))
-Bind({ "CONTROL", "Print" }, hl.dsp.exec_cmd("hyprshot -m output -m active -o " .. Screenshots))
+bind({ "Print" }, hl.dsp.exec_cmd("hyprshot -m region -o " .. Screenshots))
+bind({ Mod, "Print" }, hl.dsp.exec_cmd("hyprshot -m window -m active -o " .. Screenshots ), { device = { inclusive = false, list = { "2.4g-xbox-360-for-windows-keyboard" }}})
+bind({ "CONTROL", "Print" }, hl.dsp.exec_cmd("hyprshot -m output -m active -o " .. Screenshots))
 
 -- Media
-Bind({ Mod, "P" }, hl.dsp.exec_cmd("playerctl play-pause"))
-Bind({ Mod, "SHIFT", "Comma" }, hl.dsp.exec_cmd("playerctl previous"))
-Bind({ Mod, "SHIFT", "Period" }, hl.dsp.exec_cmd("playerctl next"))
+bind({ Mod, "P" }, hl.dsp.exec_cmd("playerctl play-pause"))
+bind({ Mod, "SHIFT", "Comma" }, hl.dsp.exec_cmd("playerctl previous"))
+bind({ Mod, "SHIFT", "Period" }, hl.dsp.exec_cmd("playerctl next"))
 
 -- Monitor
-Bind({ "ALT", "Tab" }, hl.dsp.focus({ monitor = "+1" }))
-Bind({ "ALT", "SHIFT", "Tab" }, hl.dsp.window.move({ monitor = "+1" }))
+bind({ "ALT", "Tab" }, hl.dsp.focus({ monitor = "+1" }))
+bind({ "ALT", "SHIFT", "Tab" }, hl.dsp.window.move({ monitor = "+1" }))
 
 -- Volume
-Bind({ Mod, "F3" }, hl.dsp.exec_cmd("noctalia msg volume-up 5"), { repeating = true, locked = true })
-Bind({ Mod, "F2" }, hl.dsp.exec_cmd("noctalia msg volume-down 5"), { repeating = true, locked = true })
-Bind({ Mod, "F1" }, hl.dsp.exec_cmd("noctalia msg volume-mute"))
-Bind({ Mod, "F4" }, hl.dsp.exec_cmd("noctalia msg mic-mute"))
+bind({ Mod, "F3" }, hl.dsp.exec_cmd("dms ipc call audio increment 5"), { repeating = true, locked = true })
+bind({ Mod, "F2" }, hl.dsp.exec_cmd("dms ipc call audio decrement 5"), { repeating = true, locked = true })
+bind({ Mod, "F1" }, hl.dsp.exec_cmd("dms ipc call audio mute"))
+bind({ Mod, "F4" }, hl.dsp.exec_cmd("dms ipc call audio micmute"))
 
 -- Brightness
-Bind({ Mod, "F6" }, hl.dsp.exec_cmd("noctalia msg brightness-up 5"), { repeating = true, locked = true })
-Bind({ Mod, "F5" }, hl.dsp.exec_cmd("noctalia msg brightness-down 5"), { repeating = true, locked = true })
+bind({ Mod, "F6" }, hl.dsp.exec_cmd("dms ipc call brightness increment 1 ''"), { repeating = true, locked = true })
+bind({ Mod, "F5" }, hl.dsp.exec_cmd("dms ipc call brightness decrement 1 ''"), { repeating = true, locked = true })
 
 -- Misc
-Bind({ Mod, "ALT", "R" }, function()
+bind({ Mod, "ALT", "R" }, function()
 	hl.notification.create({ text = "Config Reloaded", timeout = 1500, icon = 1, color = error })
 	hl.dispatch(hl.dsp.exec_cmd("hyprctl reload"))
 end)
+
+-- Controller
+bind({ "Super_R", "Print" }, hl.dsp.exec_cmd("GILRS_DISABLE_UDEV=1 ~/AppImages/heronite.appimage"), { long_press = true, inclusive = true, list = { "2.4g-xbox-360-for-windows-keyboard" } })
+bind({ "Super_R", "Print" }, function ()
+  if hl.get_active_workspace() ~= nil and hl.get_active_workspace().name == "console" then
+    hl.exec_cmd("gamepad-osk --toggle")
+  end
+end,
+{ inclusive = true, list = { "2.4g-xbox-360-for-windows-keyboard" } })

@@ -11,6 +11,8 @@ hl.config({
 		layout = "scrolling",
 		modal_parent_blocking = true,
 
+    no_focus_fallback = true,
+
 		snap = {
 			enabled = true,
 		},

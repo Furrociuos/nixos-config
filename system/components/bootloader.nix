@@ -1,7 +1,6 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
-
   boot = {
     loader.systemd-boot.enable = true;
     loader.efi.canTouchEfiVariables = true;
@@ -9,12 +8,20 @@
     kernelModules = [ "ntsync" ];
     kernelParams = [
       "intel_pstate=disable"
-      "quiet"
       "clearcpuid=umip"
+#      "quiet"
+#      "rd.udev.log_level=3"
+#      "rd.systemd.show_status=auto"
     ];
 
+#    consoleLogLevel = 3;
+
     plymouth = {
-      enable = true;
+      enable = false;
     };
   };
+
+  services.bootvine.enable = true;
+
+  hardware.cpu.intel.updateMicrocode = true;
 }

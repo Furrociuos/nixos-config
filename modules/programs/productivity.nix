@@ -3,10 +3,8 @@
 {
     home.packages = with pkgs; [
       libreoffice-qt-stable
-      audacity
       ffmpeg
-#      inputs.dvr-patched.packages.${pkgs.stdenv.hostPlatform.system}.default
-      kdePackages.kdenlive
+      inputs.dvr-patched.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
 
     xdg.desktopEntries.davinci-resolve-studio = {

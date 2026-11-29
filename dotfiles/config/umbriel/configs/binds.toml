@@ -2,36 +2,47 @@
 
 # Shortcuts
 "Mod+Return" = "spawn:kitty"
+"Mod+E" = "spawn:dolphin"
 "Mod+B" = "spawn:zen-beta"
 "Mod+C" = "spawn:discord"
 "Mod+W" = "window-close"
-"Mod+Grave" = "spawn:~/nixos-config/dotfiles/config/umbriel/scripts/omakade.sh"
+"Mod+Grave" = "spawn:~/AppImages/heronite.appimage"
 
 # Shell
-"Mod+Space" = "spawn:noctalia msg panel-toggle launcher"
-"Mod+Shift+P" = "spawn:noctalia msg panel-toggle session"
-"Mod+V" = "spawn:noctalia msg panel-toggle clipboard"
+"Mod+Space" = "spawn:dms ipc call spotlight toggle"
+"Mod+Shift+P" = "spawn:dms ipc call powermenu toggle"
+"Mod+V" = "spawn:dms ipc call clipboard toggle"
+"Mod+Q" = "spawn:~/nixos-config/dotfiles/scripts/quickmenu.sh"
 
 # Window Management
 "Mod+T" = "window-toggle-floating"
 "Mod+Shift+T" = "window-focus-switch-floating"
+
+"Mod+F" = "window-toggle-maximize"
+"Mod+Shift+F" = "window-toggle-fullscreen"
+
 "Mod+H" = "window-focus-left"
 "Mod+J" = "window-focus-or-workspace-down"
 "Mod+K" = "window-focus-or-workspace-up"
 "Mod+L" = "window-focus-right"
-"Mod+Shift+H" = "window-consume-left"
+
+"Mod+Shift+H" = "window-consume-or-expel-left"
 "Mod+Shift+J" = "window-focus-or-workspace-down"
 "Mod+Shift+K" = "window-focus-or-workspace-up"
-"Mod+Shift+L" = "window-consume-right"
-"Mod+F" = "window-toggle-maximize"
-"Mod+Shift+F" = "window-toggle-fullscreen"
+"Mod+Shift+L" = "window-consume-or-expel-right"
+
+"Mod+Ctrl+H" = "column-move-left"
+"Mod+Ctrl+L" = "column-move-right"
+
 "Mod+R" = "window-cycle-primary-extent"
 "Mod+Shift+R" = "window-cycle-primary-extent-back"
-"Mod+WheelUp" = "window-focus-left"
-"Mod+WheelDown" = "window-focus-right"
 
-# Workspaces Management
-"Mod" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+WheelUp" = "window-focus-left"
+"Mod+Shift+WheelDown" = "window-focus-right"
+
+# Workspace Management
+"Mod+Tab" = { action = "overview-toggle", repeat = false }
+
 "Mod+1" = "workspace-switch:1"
 "Mod+2" = "workspace-switch:2"
 "Mod+3" = "workspace-switch:3"
@@ -41,6 +52,7 @@
 "Mod+7" = "workspace-switch:7"
 "Mod+8" = "workspace-switch:8"
 "Mod+9" = "workspace-switch:9"
+
 "Mod+Shift+1" = "window-move-to-workspace:1"
 "Mod+Shift+2" = "window-move-to-workspace:2"
 "Mod+Shift+3" = "window-move-to-workspace:3"
@@ -51,10 +63,32 @@
 "Mod+Shift+8" = "window-move-to-workspace:8"
 "Mod+Shift+9" = "window-move-to-workspace:9"
 
+"Mod+WheelUp" = "workspace-previous"
+"Mod+WheelDown" = "workspace-next"
+
 # Scratchpad
 "Mod+D" = "scratchpad-toggle:ferdium"
+"Mod+S" = "scratchpad-toggle:otter"
 
 # Screenshot
-"Print" = "spawn:noctalia msg screenshot-region"
-"Mod+Print" = "spawn:noctalia msg screenshot-fullscreen"
+"Print" = "spawn:wayshot -g --clipboard --silent $HOME/Pictures/Screenshots"
+"Mod+Print" = "spawn:wayshot --clipboard --silent --toplevel $(umbriel workspaces --json | jq -r '.[] | select(.focused) | .focused_window') $HOME/Pictures/Screenshots/ && notify-send -a wayshot 'Took screenshot of window'"
+"Control+Print" = "spawn:wayshot --clipboard --silent -o $(umbriel outputs --json | jq -r '.[] | select(.focused == true) | .name') $HOME/Pictures/Screenshots/ && notify-send -a wayshot 'Took screenshot of output'"
+
+# Media keys
+"Mod+F3" = "spawn:dms ipc call audio increment 5"
+"Mod+F2" = "spawn:dms ipc call audio decrement 5"
+"Mod+F1" = "spawn:dms ipc call audio mute"
+"Mod+F4" = "spawn:dms ipc call audio micmute"
+
+"Mod+P" = "spawn:playerctl play-pause"
+"Mod+Shift+Comma" = "spawn:playerctl previous"
+"Mod+Shift+Period" = "spawn:playerctl next"
+
+# Brightness
+"Mod+F6" = "spawn:dms ipc call brightness increment 5 ''"
+"Mod+F5" = "spawn:dms ipc call brightness decrement 5 ''"
+
+# Misc
+"Mod+Shift+V" = "spawn:wl-paste | DISPLAY=:1 xclip -selection clipboard -i"
 

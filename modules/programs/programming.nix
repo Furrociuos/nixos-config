@@ -5,10 +5,12 @@
 # IDEs
       neovim
       jetbrains.idea
+      android-studio
       git
       github-cli
 
 # LANGUAGES
+      python3
       lua-language-server
       vscode-css-languageserver
       nil

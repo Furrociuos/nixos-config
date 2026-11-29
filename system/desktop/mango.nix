@@ -1,5 +1,5 @@
 # configuration.nix
-{ inputs, pkgs, ... }:
+{ inputs, pkgs, lib, ... }:
 {
   imports = [ inputs.mangowm.nixosModules.mango ];
 

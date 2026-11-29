@@ -11,6 +11,7 @@
     ./system/nix-conf.nix
     ./system/locale.nix
     ./system/qt.nix
+    ./system/appimage-run.nix
   ];
 
   users.users."furrociuos" = {
@@ -48,17 +49,19 @@
   ];
 
   environment.systemPackages = with pkgs; [
+    nix-output-monitor
     vim
     lxqt.lxqt-policykit
     android-tools
     _7zz
     discord-rpc
     game-devices-udev-rules
+    kdePackages.kio
+    kdePackages.kio-fuse
+    kdePackages.kio-extras
+    exfatprogs
   ];
   
-  programs.appimage.enable = true;
-  programs.appimage.binfmt = true;
-
   programs.dconf.enable = true;
 
   hardware.firmware = [ pkgs.sof-firmware ];

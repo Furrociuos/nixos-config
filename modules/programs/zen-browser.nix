@@ -3,15 +3,10 @@
 {
   imports = [ inputs.zen-browser.homeModules.beta ];
 
-  home.packages = with pkgs; [
-    uget
-  ];
-
   programs.zen-browser = {
     enable = true;
 
     nativeMessagingHosts = [
-      pkgs.uget-integrator
     ];
 
     profiles.default = {

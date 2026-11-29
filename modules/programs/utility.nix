@@ -2,13 +2,22 @@
 
 {
     home.packages = with pkgs; [
-      kdePackages.dolphin 
-      kdePackages.ark
-      udiskie
+      thunar
+      pulseaudio
+      gnome-network-displays
+      rclone
+      libsecret
+      wev
+      motrix
+      hyprshot
+      libnotify
+      localsend
+      kdePackages.filelight
+      unrar
       pavucontrol
       mpv
       aria2
-      tree
+      zip
       imagemagick
       img2pdf
       tesseract
@@ -16,7 +25,6 @@
       fastfetch
       matugen
       kitty
-      gnome-disk-utility
       gnirehtet
       brightnessctl
       playerctl
@@ -24,13 +32,9 @@
       mission-center
       ns-usbloader
       simple-scan
-      baobab
       evtest
-      bitwarden-cli
       jq
       gcc
       yt-dlp
-      wlr-randr
-      wl-mirror
     ];
   }

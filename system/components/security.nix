@@ -8,4 +8,5 @@
       Defaults pwfeedback
     '';
   };
+  security.pam.services.login.enableGnomeKeyring = true; # or your display manager's PAM service
 }

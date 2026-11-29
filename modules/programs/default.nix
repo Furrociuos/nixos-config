@@ -7,6 +7,7 @@
     ./programming.nix
     ./productivity.nix
     ./communication.nix
+    ./stable.nix
 
 # UTILITIES
     ./utility.nix
@@ -15,12 +16,12 @@
     ./desktop.nix
 
 # APP SPECIFIC
-    ./nautilus.nix
     ./obs.nix
+    ./dux.nix
 
 # BROWSERS
     ./zen-browser.nix
-    ./glide.nix
     ./helium.nix
+#    ./brave.nix
     ];
   }

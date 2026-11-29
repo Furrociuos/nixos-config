@@ -10,10 +10,6 @@ output_path = "~/.config/quickshell/Matugen.qml"
 input_path = '~/.config/matugen/templates/yazi.toml'
 output_path = '~/.config/yazi/theme.toml'
 
-[templates.zenleap]
-input_path = '~/.config/matugen/templates/zenleap.json'
-output_path = '~/.config/zen/default/chrome/zenleap-themes.json'
-
 [templates.share-picker]
 input_path = '~/.config/matugen/templates/sharepicker.css'
 output_path = '~/.config/hyprland-preview-share-picker/style.css'
@@ -22,11 +18,22 @@ output_path = '~/.config/hyprland-preview-share-picker/style.css'
 input_path = '~/.config/matugen/templates/walker.css'
 output_path = '~/.config/walker/themes/matugen/style.css'
 
-[templates.chromium]
-input_path = "~/.config/matugen/templates/chromium.json"
-output_path = "~/.cache/matugen/chromium/manifest.json"
-post_hook = 'rm ~/.cache/matugen/chromium/Cached\ Theme.pak'
-
 [templates.omakade]
 input_path = '~/.config/matugen/templates/omakade.toml'
 output_path = '~/.local/state/omarchy/current/theme/colors.toml'
+
+[templates.goofcord]
+input_path = '~/.config/matugen/templates/goofcord.css'
+output_path = '~/.config/goofcord/GoofCord/assets/matugen-material.css'
+
+[templates.vesktop]
+input_path = '~/.config/matugen/templates/goofcord.css'
+output_path = '~/.config/vesktop/themes/matugen-material.css'
+
+[templates.nebula]
+input_path = '~/.config/matugen/templates/nebula.css'
+output_path = '~/.config/zen/default/chrome/sine-mods/Nebula/nebula/config.css'
+
+[templates.hyprtoolkit]
+input_path = '~/.config/matugen/templates/hyprtoolkit.conf'
+output_path = '~/.config/hypr/hyprtoolkit.conf'

@@ -1,10 +1,21 @@
 [[scratchpad]]
 name = "ferdium"
+spawn_when_empty = "ferdium"
+
+[[scratchpad]]
+name = "otter"
+spawn_when_empty = "kitty --class kitty-otter otter-launcher"
 
 [[window_rule]]
 match.is_scratchpad = true
+default_pinned = true
 
 [[window_rule]]
 match.app_id = "ferdium"
 default_scratchpad = "ferdium"
+default_floating_size_px = { width = 1200, height = 800 }
+
+[[window_rule]]
+match.app_id = "kitty-otter"
+default_scratchpad = "otter"
 default_floating_size_px = { width = 1200, height = 800 }

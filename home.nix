@@ -18,6 +18,7 @@
     ./modules/environment.nix
     ./modules/portals.nix
     ./modules/defaults.nix
+#    ./modules/hyprland-plugins.nix
 
   # DOTS
     ./dotfiles/dotfiles.nix

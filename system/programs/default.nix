@@ -4,7 +4,9 @@
     imports = [
       ./steam.nix
       ./flatpak.nix
-      ./distrobox.nix
+      ./waydroid.nix
     ];
+
+    programs.partition-manager.enable = true;
   }
 

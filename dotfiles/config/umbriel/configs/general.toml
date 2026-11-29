@@ -1,15 +1,18 @@
 [general]
-autostart = [
-  "noctalia -d",
-  "steam -silent",
-  "sleep 1s && discord --start-minimized",
-  "uget-gtk",
-  "antimicrox --hidden",
-  "ferdium",
-  "udiskie",
-  "walker --gapplication-service",
-]                                 
 xwayland = true                  
 show_cheatsheet = false          
 focus_on_activate = false        
 honor_restored_maximize = false   
+
+[events]
+[workspaces]
+back_and_forth = false                          # Re-select active workspace to switch back
+empty_above = false                             # Keep one empty workspace above active range
+
+[overview]
+zoom = 0.5                                      # Workspace scale in overview, 0.1-0.75
+scroll_factor_horizontal = 1.0                  # Overview gesture/wheel multiplier, left and right, 0.1-10.0
+scroll_factor_vertical = 1.0                    # Overview gesture/wheel multiplier, up and down, 0.1-10.0
+background_blur = true                        # Blur the wallpaper behind overview rows
+shortcuts = true                              # Show keyboard shortcut badges on windows
+shortcut_keys = "abcdefghijklmnopqrstuvwxyz"                  # Badge keys in preference order

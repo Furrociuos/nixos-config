@@ -1,6 +1,6 @@
 program_options:
   tray: false            # Show tray icon
-  notify: true           # Enable notifications
+  notify: false           # Enable notifications
   automount: true        # Enable automatic mounting
   file_manager: xdg-open # Program to open mounted directories
   menu: flat

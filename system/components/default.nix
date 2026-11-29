@@ -10,5 +10,6 @@
       ./power-management.nix
       ./graphics.nix
       ./shell.nix
+      ./filesystem.nix
     ];
   }

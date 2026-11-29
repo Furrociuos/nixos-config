@@ -17,5 +17,8 @@ require("config.monitors")
 pcall(require, "load")
 require("plugins")
 
--- For Noctalia Color templates
-require("noctalia").apply_theme()
+require("dms.colors")
+--require("dms.outputs")
+
+require("dms.cursor")
+require("dms.layout")

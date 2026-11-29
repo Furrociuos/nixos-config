@@ -15,7 +15,7 @@ hl.monitor({
 
 hl.monitor({
 	output = "desc:Acer Technologies EG220Q 04300D383LAJ",
-	mode = "1920x1080@120",
+	mode = "preferred",
 	position = "auto-left",
 	scale = "1",
 })

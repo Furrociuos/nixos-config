@@ -3,7 +3,6 @@
 
 {
     imports = [
-      ./mango.nix
-      ./umbriel.nix
+      ./hyprland.nix
     ];
   }

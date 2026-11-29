@@ -35,5 +35,17 @@
   },
   "quickCapture": {
     "enabled": true
+  },
+  "dankHooks": {
+    "enabled": true
+  },
+  "dankGifSearch": {
+    "enabled": true
+  },
+  "dankNotepadModule": {
+    "enabled": true
+  },
+  "displayProfile": {
+    "enabled": true
   }
 }

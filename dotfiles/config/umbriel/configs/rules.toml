@@ -1,2 +1,64 @@
 [[window_rule]]
 blur = true
+
+[[window_rule]]
+match.is_alone = true
+default_maximize = true
+
+[[window_rule]]
+match.app_id = "zen-beta"
+
+# Noctalia settings
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+# Noctalia share picker
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+# Float common browser Picture-in-Picture windows near the bottom-right corner.
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+# Keep Steam notification toasts in the bottom-right corner without stealing
+# focus, and pin them so workspace switches do not hide them.
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+border_width = 0
+corner_radius = 0
+
+[[window_rule]]
+match.app_id = "^(.*Minecraft.*|.*RLCraft.*)$"
+default_fullscreen = true
+tearing = true
+
+[[window_rule]]
+match.app_id = "bb-probe"
+default_fullscreen = true
+
+[[window_rule]]
+match.app_id = "org.kde.dolphin"
+match.title = "^(Copying.*|Moving.*|Deleting.*)$"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "io.github.tsouth89.Omakade"
+default_output = "HDMI-A-2"
+
+[[window_rule]]
+match.app_id = "wlroots"
+default_fullscreen = true
+
+[[window_rule]]
+match.app_id = "com.heronite.rs"
+default_fullscreen = true
